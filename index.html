@@ -306,7 +306,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:500;font-variation-settings:'S
   <div class="wrap">
     <div class="sec-h">
       <div><p class="kicker" data-i18n="proj.kicker">Projets phares</p><h2 id="h-proj" data-i18n="proj.title">Ce qui tourne en production.</h2></div>
-      <p data-i18n="proj.intro">Quatre plateformes au service de vrais usages : réservation, climat, santé, soin à domicile.</p>
+      <p data-i18n="proj.intro">Cinq plateformes au service de vrais usages : réservation, restauration, climat, santé, soin à domicile.</p>
     </div>
     <div id="projList"></div>
   </div>
@@ -480,13 +480,13 @@ const CONTACT = {
 /* Domaines de technologies. `projects` = projets du CV où la techno apparaît. */
 const DOMAINS = [
   { id: 'back', fr: 'Back-end', en: 'Back-end', techs: [
-    { n: 'PHP 7/8', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure'] },
-    { n: 'Laravel', p: ['Residat', 'Services4Aged', 'Medicasure'] },
+    { n: 'PHP 7/8', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'Laravel', p: ['Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
     { n: 'Symfony', p: ['Resandpay'] },
     { n: 'Node.js', p: [] },
     { n: 'Express.js', p: [] } ] },
   { id: 'front', fr: 'Front-end', en: 'Front-end', techs: [
-    { n: 'Vue.js', p: ['Resandpay', 'Residat', 'Medicasure'] },
+    { n: 'Vue.js', p: ['Resandpay', 'Residat', 'Medicasure', 'RestoManager'] },
     { n: 'Nuxt', p: ['Resandpay'] },
     { n: 'React', p: [] },
     { n: 'Next', p: [] },
@@ -494,27 +494,27 @@ const DOMAINS = [
     { n: 'SASS', p: [] },
     { n: 'Bootstrap', p: [] } ] },
   { id: 'data', fr: 'Données', en: 'Data', techs: [
-    { n: 'MySQL', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure'] },
+    { n: 'MySQL', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
     { n: 'PostgreSQL', p: [] },
     { n: 'SQLite', p: [] },
-    { n: 'Redis', p: ['Resandpay'] } ] },
+    { n: 'Redis', p: ['Resandpay', 'RestoManager'] } ] },
   { id: 'api', fr: 'API', en: 'API', techs: [
-    { n: 'REST', p: ['Resandpay', 'Services4Aged', 'Medicasure'] },
+    { n: 'REST', p: ['Resandpay', 'Services4Aged', 'Medicasure', 'RestoManager'] },
     { n: 'GraphQL', p: [] },
     { n: 'Swagger', p: [] },
-    { n: { fr: 'Paiement en ligne', en: 'Online payment' }, p: ['Resandpay'] } ] },
+    { n: { fr: 'Paiement en ligne', en: 'Online payment' }, p: ['Resandpay', 'RestoManager'] } ] },
   { id: 'devops', fr: 'DevOps et qualité', en: 'DevOps & quality', techs: [
-    { n: 'Docker', p: ['Resandpay'] },
-    { n: 'Docker Compose', p: [] },
+    { n: 'Docker', p: ['Resandpay', 'RestoManager'] },
+    { n: 'Docker Compose', p: ['RestoManager'] },
     { n: 'GitLab CI/CD', p: ['Resandpay', 'Services4Aged'] },
-    { n: 'GitHub Actions', p: [] },
-    { n: 'GHCR', p: [] },
+    { n: 'GitHub Actions', p: ['RestoManager'] },
+    { n: 'GHCR', p: ['RestoManager'] },
     { n: 'Coolify', p: [] },
-    { n: 'Git', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure'] },
-    { n: 'PHPUnit', p: ['Resandpay', 'Residat'] } ] },
+    { n: 'Git', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'PHPUnit', p: ['Resandpay', 'Residat', 'RestoManager'] } ] },
   { id: 'infra', fr: 'Infra et cloud', en: 'Infra & cloud', techs: [
-    { n: 'Linux', p: ['Medicasure', 'Resandpay'] },
-    { n: 'Nginx', p: ['Resandpay'] },
+    { n: 'Linux', p: ['Medicasure', 'Resandpay', 'RestoManager'] },
+    { n: 'Nginx', p: ['Resandpay', 'RestoManager'] },
     { n: 'AWS', p: ['Resandpay'] },
     { n: 'PM2', p: ['Resandpay'] },
     { n: { fr: 'Bash et cron', en: 'Bash & cron' }, p: ['Resandpay'] },
@@ -540,6 +540,12 @@ const PROJECTS = [
       { fr: 'API REST documentées, consommées par le site web et l’application mobile ; tests PHPUnit et revues de code.',
         en: 'Documented REST APIs consumed by the website and the mobile app; PHPUnit tests and code reviews.' } ],
     stack: ['Symfony 4 → 7', 'PHP 8', 'Vue.js 3', 'Nuxt', 'MySQL', 'API REST', 'PHPUnit', 'GitLab CI/CD', 'Docker'] },
+  { id: 'resto', name: 'RestoManager', url: 'https://resto.resandpay.com', host: 'resto.resandpay.com',
+    org: 'Resandpay', years: '2025 — 2026', shot: 'assets/img/projects/restomanager.jpg',
+    tagline: { fr: 'Gestion de restaurant pensée pour l’Afrique', en: 'Restaurant management built for Africa' },
+    desc: { fr: 'Plateforme tout-en-un : commandes, réservations, cuisine, paiements, stock et statistiques, avec menu et commande par QR Code à table. Temps réel via WebSockets, mode hors ligne (PWA), sauvegardes et déploiement conteneurisé.',
+            en: 'All-in-one platform: orders, bookings, kitchen, payments, stock and analytics, with a menu and ordering by QR code at the table. Real time over WebSockets, offline mode (PWA), backups and containerised deployment.' },
+    stack: ['Laravel 11', 'PHP 8.2', 'Vue.js 3', 'Inertia.js', 'Livewire', 'Laravel Reverb', 'Dexie / IndexedDB', 'MySQL 8', 'Redis', 'Docker', 'Nginx', 'GitHub Actions', 'GHCR', 'PHPUnit', 'Vitest', 'Playwright'] },
   { id: 'residat', name: 'Residat', url: 'https://residat.com', host: 'residat.com',
     org: 'MAP&RANK', years: '2023 — 2026',
     tagline: { fr: 'Suivi communautaire des risques climatiques', en: 'Community tracking of climate risks' },
@@ -654,7 +660,7 @@ const UI = {
     'stack.intro':"Chaque domaine est un anneau autour de la planète. Cliquez sur un domaine pour l'isoler, sur une technologie pour voir où je l'ai utilisée.",
     'stack.note':'Les projets associés viennent des environnements techniques décrits dans mon CV.',
     'proj.kicker':'Projets phares','proj.title':'Ce qui tourne en production.',
-    'proj.intro':'Quatre plateformes au service de vrais usages : réservation, climat, santé, soin à domicile.',
+    'proj.intro':'Cinq plateformes au service de vrais usages : réservation, restauration, climat, santé, soin à domicile.',
     'proj.feat':'Projet vedette','proj.visit':'Visiter','proj.shot':'Capture du site',
     'exp.kicker':'Expériences','exp.title':'Sept postes, une trajectoire.',
     'exp.intro':"Du plus récent au plus ancien. Ouvrez une étape pour voir les missions et l'environnement technique.",
@@ -684,7 +690,7 @@ const UI = {
     'stack.intro':'Each domain is a ring around the planet. Click a domain to isolate it, or a technology to see where I used it.',
     'stack.note':'Linked projects come from the technical environments listed in my CV.',
     'proj.kicker':'Featured projects','proj.title':'What runs in production.',
-    'proj.intro':'Four platforms serving real needs: booking, climate, health, home care.',
+    'proj.intro':'Five platforms serving real needs: booking, restaurants, climate, health, home care.',
     'proj.feat':'Featured project','proj.visit':'Visit','proj.shot':'Screenshot of the website',
     'exp.kicker':'Experience','exp.title':'Seven roles, one trajectory.',
     'exp.intro':'Most recent first. Open a stage to see the work and the technical environment.',
