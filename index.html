@@ -395,6 +395,9 @@ input,textarea{width:100%;font:16px var(--f-body);color:var(--text);background:#
 textarea{min-height:140px;resize:vertical}
 input:focus-visible,textarea:focus-visible{outline:2px solid var(--rasp);outline-offset:1px;border-color:transparent}
 .f-status{font-size:14px;min-height:1.3em;margin:0;color:var(--accent)}
+.f-status.err{color:#B42318}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button[disabled]{opacity:.65;cursor:progress}
 footer{position:relative;z-index:2;background:var(--night);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--rasp),var(--sun),var(--teal),var(--sky),var(--rose)) 1;padding:26px 0 34px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:900px){.c-grid{grid-template-columns:minmax(0,1fr)}}
@@ -412,8 +415,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><a href="https://www.linkedin.com/in/jacques-stephan-mbida-ndanga-a4a6161ba"><span>LinkedIn</span><span>jacques-stephan-mbida-ndanga</span></a></li>
         </ul>
       </div>
-      <!-- FORMULAIRE : brancher l'envoi dans la fonction sendMessage() du script (endpoint Laravel, Formspree, etc.). -->
+      <!-- FORMULAIRE : envoyé par FormSubmit (CONFIG.formEndpoint) — voir sendMessage() dans le script. -->
       <form id="cform" novalidate>
+        <!-- Piège à robots : invisible pour les humains, rempli par les robots → message ignoré -->
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label><span data-i18n="form.name">Nom</span><input name="name" autocomplete="name" required></label>
         <label><span data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span data-i18n="form.msg">Message</span><textarea name="message" required></textarea></label>
@@ -437,6 +442,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    CONFIGURATION — couleurs, vitesses, comportement (modifier ici)
    ====================================================================== */
 const CONFIG = {
+  /* Envoi du formulaire de contact (FormSubmit, sans compte). Le 1er envoi déclenche un email d'activation à confirmer. */
+  formEndpoint: 'https://formsubmit.co/ajax/jacquesstephan10@gmail.com',
   cvUrl: 'assets/cv/CV_Mbida_Ndanga_Jacques_Stephan.pdf', // PDF téléchargé par le bouton « Télécharger mon CV »
   colors: {
     night: '#17182F', ocean: '#1A3A63', land: '#2F5A55', landHigh: '#6F8A5A',
@@ -669,7 +676,8 @@ const UI = {
     'contact.kicker':'Contact','contact.title':'Un projet, un poste, une mission ?',
     'form.name':'Nom','form.email':'Email','form.msg':'Message','form.send':'Envoyer le message',
     'form.err':'Merci de remplir les trois champs avec un email valide.',
-    'form.ok':"Votre messagerie s'ouvre avec le message prêt. Si rien ne s'ouvre, écrivez directement à jacquesstephan10@gmail.com.",
+    'form.ok':'Merci, votre message est bien parti. Je vous réponds au plus vite.',
+    'form.sending':'Envoi…','form.fail':"L'envoi n'a pas abouti. Écrivez-moi directement à jacquesstephan10@gmail.com.",
     'footer.top':'Retour en orbite ↑',
     'tip.used':'Utilisé dans','tip.none':'Pratiquée sur d’autres projets que ceux présentés ici.',
     'cv.todo':'Le fichier PDF du CV reste à brancher (CONFIG.cvUrl).',
@@ -699,7 +707,8 @@ const UI = {
     'contact.kicker':'Contact','contact.title':'A project, a role, a mission?',
     'form.name':'Name','form.email':'Email','form.msg':'Message','form.send':'Send message',
     'form.err':'Please fill in all three fields with a valid email.',
-    'form.ok':'Your mail app opens with the message ready. If nothing opens, write directly to jacquesstephan10@gmail.com.',
+    'form.ok':'Thank you, your message has been sent. I will get back to you shortly.',
+    'form.sending':'Sending…','form.fail':'Sending failed. Please write to me directly at jacquesstephan10@gmail.com.',
     'footer.top':'Back to orbit ↑',
     'tip.used':'Used in','tip.none':'Used on other projects than the ones shown here.',
     'cv.todo':'The CV PDF file still needs to be connected (CONFIG.cvUrl).',
@@ -876,18 +885,32 @@ $('#cvBtn').addEventListener('click', (e) => {
 });
 
 /* Formulaire : BRANCHER L'ENVOI ICI */
-function sendMessage(data){
-  // Remplacer ce bloc par un fetch('/api/contact', { method:'POST', body: JSON.stringify(data) })
-  // vers votre endpoint (Laravel, Symfony, Formspree…). En attendant : ouverture de la messagerie.
-  const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
-  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Portfolio — ' + data.name)}&body=${body}`;
+/* Envoi via FormSubmit (AJAX, JSON). Renvoie true si le message est parti. */
+async function sendMessage(data){
+  const res = await fetch(CONFIG.formEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: data.name, email: data.email, message: data.message,
+      _subject: `Portfolio — nouveau message de ${data.name}`,
+      _replyto: data.email, _template: 'table', _honey: data._honey || ''
+    })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${res.status}`);
+  return true;
 }
-$('#cform').addEventListener('submit', (e) => {
+$('#cform').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+  const f = e.currentTarget, d = Object.fromEntries(new FormData(f)), st = $('#fstatus'), btn = f.querySelector('[type=submit]');
+  st.classList.remove('err');
   const ok = d.name.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) && d.message.trim();
-  $('#fstatus').textContent = ok ? UI[lang]['form.ok'] : UI[lang]['form.err'];
-  if (ok) sendMessage(d);
+  if (!ok) { st.textContent = UI[lang]['form.err']; st.classList.add('err'); return; }
+  if (d._honey) return; // robot
+  btn.disabled = true; btn.textContent = UI[lang]['form.sending']; st.textContent = '';
+  try { await sendMessage(d); st.textContent = UI[lang]['form.ok']; f.reset(); }
+  catch (err) { console.warn('Formulaire de contact :', err); st.textContent = UI[lang]['form.fail']; st.classList.add('err'); }
+  finally { btn.disabled = false; btn.textContent = UI[lang]['form.send']; }
 });
 
 /* ======================================================================
