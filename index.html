@@ -1,823 +1,1199 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Portfolio - Index</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-  
-
-  <!-- Favicons -->
-  <!-- <link href="assets/img/favicon.png" rel="icon"> -->
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio - v3.3.0
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacques Stephan MBIDA NDANGA — Développeur FullStack Senior</title>
+<meta name="description" content="Développeur FullStack Senior à Douala (Cameroun) : Laravel, Symfony, Vue.js / Nuxt. Plus de 5 ans d'expérience — Resandpay, Residat, Services4Aged, Medicasure.">
+<meta name="author" content="Jacques Stephan MBIDA NDANGA">
+<meta name="theme-color" content="#17182F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jacques Stephan MBIDA NDANGA — Développeur FullStack Senior">
+<meta property="og:description" content="Laravel · Symfony · Vue.js — plus de 5 ans d'expérience. Douala, Cameroun.">
+<meta property="og:url" content="https://stephen2304.github.io/Portfolio/">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Great+Vibes&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : cinématographique, calme, nocturne — un générique de film de science.
+   IDEA   : une carte de vol orbitale ; le développeur vu depuis l'espace, Douala allumée.
+   PICTURE: planète 3D de nuit générée par le code, technologies en satellites.
+   COLOUR : crépuscule tropical — ciel d'encre bleu-prune, halo corail, lumières safran ;
+            sections de contenu sur papier crème ; une couleur vive (douce) par anneau.
+   TYPE   : Fraunces « soft » (titres arrondis), Figtree (texte), DM Mono (coordonnées). */
+:root{
+  /* ---- Palette (modifier ici) ---- */
+  /* Scène sombre (crépuscule) */
+  --night:#17182F; --night-2:#211F3E; --night-3:#2A2649; --line:#38345E;
+  --text:#F7F0E6; --muted:#BDB5D0; --accent:#FFD166;
+  /* Couleurs vives, adoucies, de même luminosité */
+  --rasp:#F2668B; --sun:#FFCB52; --teal:#3CC2B2; --sky:#73B4F0; --rose:#B49CF5; --leaf:#A3CF72;
+  --cta:linear-gradient(135deg,#FFD66B 0%,#FFC23D 100%); --cta-ink:#2B2340;
+  --f-display:'Fraunces',Georgia,serif; --f-name:'Great Vibes','Fraunces',cursive; --f-body:'Figtree',system-ui,sans-serif; --f-mono:'DM Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+/* Sections claires : papier crème chaleureux (on redéfinit les mêmes variables) */
+.light{--night:#FBF5EC; --night-2:#FFFFFF; --night-3:#F4E9DA; --line:#E9DCC9;
+  --text:#2B2340; --muted:#6B6075; --accent:#B5305F;
+  color:var(--text); background:var(--night); color-scheme:light}
+/* Sections violettes (dégradé), en alternance avec les sections blanches */
+.light.violet{--night:#1B1E42; --night-2:rgba(255,255,255,.06); --night-3:rgba(255,255,255,.10); --line:rgba(255,255,255,.14);
+  --text:#F7F0E6; --muted:#BDB5D0; --accent:#FFD166; color-scheme:dark;
+  background:radial-gradient(48% 50% at 85% 20%,rgba(242,102,139,.18) 0%,rgba(242,102,139,0) 70%),radial-gradient(60% 45% at 5% 100%,rgba(255,203,82,.10) 0%,rgba(255,203,82,0) 70%),radial-gradient(45% 40% at 100% 100%,rgba(60,194,178,.12) 0%,rgba(60,194,178,0) 70%),linear-gradient(180deg,#121A33 0%,#1B1E42 55%,#26224A 100%)}
+.light.white{--night:#FFFFFF; --night-3:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.65 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;font-variation-settings:'SOFT' 100;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{width:min(1320px,100% - 3*max(5vw,18px));margin-inline:calc(2*max(5vw,18px)) auto}
+@media (max-width:760px){.wrap{width:calc(100% - 2*max(5vw,18px));margin-inline:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px var(--f-body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn{font-weight:600}
+.btn-amber{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 24px -12px rgba(255,194,61,.7);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn-amber:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(255,194,61,.8)}
+.btn-ghost{border-color:color-mix(in srgb,var(--text) 32%,transparent);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.4 var(--f-mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/stephan3.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Stephan Jacques</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a target="_blank" href="https://twitter.com/StephenJacque16" class="twitter"><i class="bx bxl-twitter"></i></a>
-          <a target="_blank" href="https://web.facebook.com/profile.php?id=61556737049632" class="facebook"><i class="bx bxl-facebook"></i></a>
-          <a target="_blank" href="https://www.instagram.com/stephensjacques0" class="instagram"><i class="bx bxl-instagram"></i></a>
-          <!-- <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a> -->
-          <a target="_blank" href="https://www.linkedin.com/in/jacques-stephen-mbida-ndanga-a4a6161ba" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
-      <div class="social-links mobile-social-links mb-3 text-center">
-        <a id="frButton" class="pointer custom-link">
-          <img src="assets/img/icons/fr.ico" alt="" class="img-fluid rounded-circle"/>
-        </a>
-        <a id="enButton" class="pointer custom-link">
-          <img src="assets/img/icons/en.ico" alt="" class="img-fluid rounded-circle"/>
-        </a>
-      </div>
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container text-right" data-aos="fade-in">
-      <h1 class="">Stephan Jacques</h1>
-      <p>I'm <span class="typed" data-typed-items="Web Developer, Freelancer, UI Designer"></span></p>
-      <!-- <p>I'm <span class="typed" data-typed-items="typed_text"></span></p> -->
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2 data-translate="about"></h2>
-          <p data-translate="about_description"> </p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/stephan3.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3 data-translate="web_developer_ui_designer">Web Developer &amp; UI Designer.</h3>
-            <p class="fst-italic" data-translate="intro_paragraph">
-                I like general culture, sport in particular football, basketball and tenis, I really like music, reading, and video games
-            </p>
-            <div class="row">
-                <div class="col-lg-6">
-                    <ul>
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="website">Website:</strong> <span data-translate="website_value">Coming soon</span></li>
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="phone">Phone:</strong> <span data-translate="phone_value">+237 698 803 159</span></li>
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="city">City:</strong> <span data-translate="city_value">Cameroon, Yaoundé</span></li>
-                    </ul>
-                </div>
-                <div class="col-lg-6">
-                    <ul>
-                        <!-- <li><i class="bi bi-chevron-right"></i> <strong data-translate="age">Age:</strong> <span data-translate="age_value">26</span></li> -->
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="degree">Degree:</strong> <span data-translate="degree_value">Professional License</span></li>
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="email">Email:</strong> <span data-translate="email_value">Jacquesstephan10@gmail.com</span></li>
-                        <li><i class="bi bi-chevron-right"></i> <strong data-translate="freelance">Freelance:</strong> <span data-translate="freelance_value">Available</span></li>
-                    </ul>
-                </div>
-            </div>
-            <p data-translate="experience_paragraph">
-                I like to gain new experience by creating new solutions that will help people in daily need or help improve the management of their various activities. This is how I participated in several by being a team to provide solutions in several sectors of activity such as finance, school, E-commerce etc ...
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Facts Section ======= -->
-    <section id="facts" class="facts">
-      <div class="container">
-
-        <div class="section-title">
-          <h2 data-translate="facts"></h2>
-          <p data-translate="collaboration"></p>
-        </div>
-
-        <div class="row no-gutters">
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
-            <div class="count-box">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="16" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong data-translate="client"></strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
-            <div class="count-box">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="20" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong data-translate="projet"></strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
-            <div class="count-box">
-              <i class="bi bi-headset"></i>
-              <span data-purecounter-start="0" data-purecounter-end="30540" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong data-translate="hour"></strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
-            <div class="count-box">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="0" data-purecounter-end="10" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong data-translate="teamwork"></strong></p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Facts Section -->
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2 data-translate="skills"></h2>
-          <p data-translate="description_skills"></p>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">Laravel <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Cake PHP<i class="val">20%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">UI/UX Design <i class="val">40%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">VueJs (Javascript/Typescript) <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">Symfony <i class="val">30%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">ReactJs <i class="val">30%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">WordPress/CMS <i class="val">30%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Docker <i class="val">20%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Skills Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <!-- <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title" data-translate="summary_title">Sumary</h3>
-            <div class="resume-item pb-0">
-                <h4 data-translate="name"></h4>
-                <p><em data-translate="summary_text"></em></p>
-                <ul>
-                    <li data-translate="location"></li>
-                    <li data-translate="phone_value"></li>
-                    <li data-translate="email_value"></li>
-                </ul>
-            </div>
-        
-            <h3 class="resume-title" data-translate="education_title"></h3>
-            <div class="resume-item">
-                <h4 data-translate="ict_license"></h4>
-                <h5 data-translate="ict_years"></h5>
-                <p><em data-translate="ict_university"></em></p>
-                <p data-translate="ict_description"></p>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="baccalaureate_ti"></h4>
-                <h5 data-translate="baccalaureate_years"></h5>
-                <p><em data-translate="baccalaureate_school"></em></p>
-                <p data-translate="baccalaureate_description"></p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title" data-translate="experience_title">Professional Experience</h3>
-
-            <div class="resume-item">
-              <h4 data-translate="poupock_sarl">Poupock Sarl</h4>
-              <h5 data-translate="poupock_date">Novembre 2023 - Now</h5>
-              <p><em data-translate="consultant_dev">Consultant Developer</em></p>
-              <ul>
-                  <li data-translate="fullstack_dev">Fullstack Developer.</li>
-                  <li data-translate="backend_api">Backend Api.</li>
-              </ul>
-            </div>
-
-            <div class="resume-item">
-              <h4 data-translate="mapnrank">Map&Rank</h4>
-              <h5 data-translate="mapnrank_date">Novembre 2023 - Now</h5>
-              <p><em data-translate="fullstack_fulltime">Fullstack developer - Fulltime</em></p>
-              <ul>
-                  <li data-translate="web_developer">Web Developer.</li>
-                  <li data-translate="app_analysis">Application analysis and development.</li>
-                  <li data-translate="server_management">Server Management</li>
-                  <li data-translate="app_deploy">Appplication Deploiement.</li>
-              </ul>
-          </div>
-            <div class="resume-item">
-                <h4 data-translate="zonite">Zonite</h4>
-                <h5 data-translate="zonite_dates">Jul 2023 - Oct 2023</h5>
-                <p><em data-translate="freelance">Freelance</em></p>
-                <ul>
-                    <li data-translate="web_developer">Web Developer.</li>
-                    <li data-translate="app_analysis">Application analysis and development.</li>
-                </ul>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="medicasure">Medicasure</h4>
-                <h5 data-translate="medicasure_dates">August 2021 - June 2023</h5>
-                <p><em data-translate="web_lead">Web Developer & Lead developer</em></p>
-                <ul>
-                    <li data-translate="web_developer">Web Developer.</li>
-                    <li data-translate="info_sys_management">Management of Information Systems and database.</li>
-                    <li data-translate="server_management">Server Management</li>
-                    <li data-translate="app_deployment">Application deployment</li>
-                </ul>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="phoenix_sd">Phoenix S&D</h4>
-                <h5 data-translate="phoenix_sd_dates">July 2021 - August 2021</h5>
-                <p><em data-translate="web_developer">Web Developer</em></p>
-                <ul>
-                    <li data-translate="web_developer">Web Developer.</li>
-                    <li data-translate="info_sys_management">Management of Information Systems and database.</li>
-                </ul>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="ars_group">ARS GROUP CAMEROUN</h4>
-                <h5 data-translate="ars_group_dates">March 2021 - July 2021</h5>
-                <p><em data-translate="web_developer">Web Developer</em></p>
-                <ul>
-                    <li data-translate="web_developer">Web Developer.</li>
-                    <li data-translate="info_sys_management">Management of Information Systems and database.</li>
-                </ul>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="happy_hour_plaza">Happy Hour Plaza</h4>
-                <h5 data-translate="happy_hour_plaza_dates">Fev 2021 - March 2021</h5>
-                <p><em data-translate="online_local">Online and Local</em></p>
-                <ul>
-                    <li data-translate="info_sys_management">Management of Information Systems and database.</li>
-                    <li data-translate="graphic_design">Graphic Design</li>
-                    <li data-translate="marketing_digital">Marketing and Marketing Digital.</li>
-                </ul>
-            </div>
-            <div class="resume-item">
-                <h4 data-translate="freelance">Freelance</h4>
-                <h5 data-translate="freelance_dates">2017 - Now</h5>
-                <p><em data-translate="online_local">Online and Local</em></p>
-                <ul>
-                    <li data-translate="web_developer">Web Developer.</li>
-                    <li data-translate="design">Design.</li>
-                    <li data-translate="marketing_digital">Marketing and Marketing Digital.</li>
-                </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Resume Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <!-- <p>C</p> -->
-        </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">Web development</li>
-              <li data-filter=".filter-card">Intégration</li>
-              <li data-filter=".filter-web">Design</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/medicasure.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/medicasure.jpeg"  data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/shopland.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/shopland.jpg"  data-gallery="portfolioGallery" class="portfolio-lightbox" title="Shopland"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/cauricoin.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/cauricoin.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 2"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/LostCard.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/LostCard.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Integration 2"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/medsurlink1.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/medsurlink1.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 2"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/omtmedsurlink.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/omtmedsurlink.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Integration 2"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/betadayorg.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/betadayorg.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/medsurlink1.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/medsurlink1.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Integration 1"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/dashboard.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/dashboard.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Integration 3"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/omtmedsurlink.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/omtmedsurlink.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <!-- <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a> -->
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-
-    <!-- ======= Services Section ======= -->
-    <section id="services" class="services">
-      <div class="container">
-
-        <div class="section-title">
-          <h2 data-translate="service">Services</h2>
-          <p data-translate="service_description"></p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-              <div class="icon"><i class="bi bi-laptop"></i></div>
-              <h4 class="title" data-translate="web_dev_title">Web development</h4>
-              <p class="description" data-translate="web_dev_description">Analysis, design and development of responsive and efficient web application and finally the follow-up</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-              <div class="icon"><i class="bi bi-badge-3d"></i></div>
-              <h4 class="title" data-translate="ui_design_title">UI Design</h4>
-              <p class="description" data-translate="ui_design_description">Adaptable and customizable easy-to-use interface design (use friendly)</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-              <div class="icon"><i class="bi bi-bar-chart"></i></div>
-              <h4 class="title" data-translate="digital_marketing_title">Digital Marketing</h4>
-              <p class="description" data-translate="digital_marketing_description">Increase your rating by promoting your products and your business via social networks</p>
-          </div>
-      </div>
-
-      </div>
-    </section><!-- End Services Section -->
-
-    <!-- ======= Testimonials Section ======= -->
-    <!-- <section id="testimonials" class="testimonials section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Testimonials</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-        </div>
-
-        <div class="testimonials-slider swiper-container" data-aos="fade-up" data-aos-delay="100">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="400">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-              </div>
-            </div>
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-    </section> -->
-    <!-- End Testimonials Section -->
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2 data-translate="contact">Contact</h2>
-          <!-- <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-        </div>
-
-        <div class="row" data-aos="fade-in">
-
-          <!-- <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>Douala, Yassa</p>
-              </div>
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>Jacquesstephan10@gmail.com</p>
-              </div>
-
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+237 698803159</p>
-              </div>
-            </div>
-
-          </div> -->
-
-          <div class="m-3 col-lg-7 mt-5 d-flex">
-            <div class="info row d-flex">
-              <!-- <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 order-sm-0 order-12" style="margin-right:-120px;">
-                <img class="img-fluid" src="@/assets/contact-page.jpg">
-              </div> -->
-              <div class="col-12 col-xl-6 col-lg-5 col-md-6 col-sm-12 order-first order-xl-0 party">
-                <!-- HTML !-->
-                <h3 data-translate="remember"></h3>
-                <button class="button-40" role="button">
-                  <a href="mailto:jacquesstephan10@gmail.com" data-translate="mailer" class="text-white">Via Mail</a>
-                </button>
-                <p/>
-                <h4 data-translate="follow"></h4>
-                <a target="_blank" href="https://www.linkedin.com/in/jacques-stephen-mbida-ndanga-a4a6161ba">
-                  <img class="img-fluid ratio resize-img" src="assets/social/linkedin.png">
-                </a>
-                <a target="_blank" href="https://wa.me/+237698803159?text=Hello!">
-                  <img class="img-fluid ratio resize-img" src="assets/social/whatsapp.png">
-                </a>
-                <a target="_blank" href="https://github.com/Stephen2304">
-                  <img class="img-fluid ratio resize-img" src="assets/social/github.png">
-                </a>
-                <a target="_blank" href="https://twitter.com/StephenJacque16">
-                  <img class="img-fluid ratio resize-img" src="assets/social/twitter.png">
-                </a>
-                <a target="_blank" href="https://web.facebook.com/profile.php?id=61556737049632">
-                  <img class="img-fluid ratio resize-img" src="assets/social/facebook.png">
-                </a>
-                <!-- https://wa.me/+237698803159?text=Hello! -->
-                <!-- <a href="mailto:contact@arthurmonney.me" class="inline-block mt-4 sm:mt-0 text-sm leading-5 font-medium text-white py-2.5 px-4 bg-slate-900 hover:bg-black rounded-full"><span class="sr-only">Email Address</span>via Email</a> -->
-      
-                <!-- https://wa.me/<numéro_de_téléphone>?text=<votre_message_avec_le_lien></votre_message_avec_le_lien> -->
-              </div>
-              </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="social-links mb-3 text-center">
-        <a id="frButton_1" class="pointer custom-link">
-          <img src="assets/img/icons/fr.ico" alt="" class="img-fluid rounded-circle"/>
-        </a>
-        <a id="enButton_1" class="pointer custom-link">
-          <img src="assets/img/icons/en.ico" alt="" class="img-fluid rounded-circle"/>
-        </a>
-      </div>
-      <div class="copyright">
-        
-        &copy; Copyright <strong><span>Stephan Jacques</span></strong>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
-        All Rights Reserved
-      </div>
-    </div>
-  </footer><!-- End  Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <!-- <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
-    async defer>
-</script> -->
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/translation.js"></script>
-
-</body>
+<!-- ================= EN-TÊTE ================= -->
 <style>
-  /* styles.css */
-
-/* Ajoutez une classe pour le lien personnalisé */
-.custom-link {
-  text-decoration: none; /* Supprimez le soulignement par défaut */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);background:rgba(23,24,47,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,240,230,.08)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px var(--f-body);letter-spacing:.02em}
+.mark svg{flex:none}
+.top nav{display:flex;align-items:center;gap:6px}
+.top nav a.nl{padding:10px 12px;text-decoration:none;font-size:14px;color:var(--muted)}
+.top nav a.nl:hover{color:var(--text)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:8px}
+.lang button{min-width:40px;min-height:36px;border:0;border-radius:999px;background:none;color:var(--muted);font:500 13px var(--f-mono);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--text);color:var(--night)}
+.menu-btn{display:none}
+@media (max-width:860px){
+  .top nav a.nl{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);cursor:pointer}
+  .top nav.open{position:fixed;inset:64px 12px auto;flex-direction:column;align-items:stretch;background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .top nav.open a.nl{display:block;font-size:17px;color:var(--text);padding:12px}
+  .top nav.open .lang{align-self:flex-start;margin:8px 12px}
 }
+@media (max-width:860px){.top nav .lang{display:none}.top nav.open .lang{display:inline-flex}}
+</style>
+<header class="top">
+  <a class="mark" href="#accueil" aria-label="Jacques Stephan MBIDA NDANGA — accueil">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="#F2668B"/><ellipse cx="15" cy="15" rx="13.5" ry="5" fill="none" stroke="#FFCB52" stroke-width="1.4" transform="rotate(-20 15 15)"/><circle cx="26.5" cy="11" r="1.8" fill="#3CC2B2"/></svg>
+    <span>J. S. MBIDA NDANGA</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:8px">
+    <nav id="nav" aria-label="Navigation principale">
+      <a class="nl" href="#apropos" data-i18n="nav.about">À propos</a>
+      <a class="nl" href="#stack" data-i18n="nav.stack">Technologies</a>
+      <a class="nl" href="#projets" data-i18n="nav.projects">Projets</a>
+      <a class="nl" href="#parcours" data-i18n="nav.exp">Parcours</a>
+      <a class="nl" href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</header>
 
-/* Modifiez le curseur lorsque le curseur passe sur le lien */
-.custom-link.pointer {
-  cursor: pointer;
-}
+<!-- ================= SCÈNE ORBITALE (accueil + à propos + technologies) ================= -->
+<style>
+.orbit-wrap{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;
+  background:radial-gradient(48% 62% at 72% 52%,rgba(242,102,139,.22) 0%,rgba(242,102,139,0) 70%),radial-gradient(70% 50% at 10% 105%,rgba(255,203,82,.12) 0%,rgba(255,203,82,0) 70%),radial-gradient(50% 40% at 95% 0%,rgba(60,194,178,.16) 0%,rgba(60,194,178,0) 70%),linear-gradient(180deg,#121A33 0%,#1B1E42 55%,#26224A 100%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas.dragging{cursor:grabbing}
+/* voile de lisibilité, piloté par le défilement (--veil) */
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--veil,0);background:linear-gradient(90deg,rgba(23,24,47,.96) 0%,rgba(23,24,47,.86) 50%,rgba(23,24,47,0) 80%)}
+@media (max-width:760px),(max-aspect-ratio:1/1){.stage::after{background:linear-gradient(0deg,rgba(23,24,47,.97) 10%,rgba(23,24,47,.78) 55%,rgba(23,24,47,.3) 100%)}}
+/* repli si la 3D ne se charge pas */
+.fallback-planet{display:none;position:absolute;right:8%;top:50%;width:min(46vw,520px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#3D6E93 0%,#1E3E63 55%,#172743 72%);box-shadow:0 0 90px 14px rgba(242,102,139,.32),inset -30px -20px 80px rgba(0,0,0,.45)}
+.fallback-planet::after{content:"";position:absolute;left:54%;top:47%;width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 18px 6px rgba(255,203,82,.6)}
+.stage.no3d .fallback-planet{display:block}
+.stage.no3d canvas{display:none}
+@media (max-width:760px){.fallback-planet{right:50%;top:28%;transform:translate(50%,-50%);width:72vw}}
+.douala{position:absolute;left:0;top:0;pointer-events:none;font:500 12px/1.3 var(--f-mono);color:var(--sun);white-space:nowrap;opacity:0;transition:opacity .4s;padding-left:14px}
+.douala::before{content:"";position:absolute;left:0;top:7px;width:10px;height:1px;background:var(--sun)}
+.tip{position:absolute;z-index:3;left:0;top:0;max-width:260px;padding:12px 14px;background:rgba(33,31,62,.96);border:1px solid var(--line);border-left:3px solid var(--dc,var(--accent));border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font:600 18px var(--f-display);color:var(--dc,var(--accent))}
+.tip small{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.tip p{margin:0;font-size:13px;line-height:1.45}
+.legend{position:absolute;z-index:2;right:max(5vw,18px);bottom:22px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:560px;transition:opacity .3s}
+.legend .hint{width:100%;text-align:right;font:12px var(--f-mono);color:var(--muted);margin-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#1E1D3B;color:var(--muted);font:500 13px var(--f-body);cursor:pointer}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dc)}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip[aria-pressed=true]{border-color:var(--dc);color:var(--text);background:color-mix(in srgb,var(--dc) 22%,transparent)}
+@media (max-width:760px),(max-aspect-ratio:1/1){.legend{display:none}}
+/* Le contenu défile par-dessus la scène collante */
+.over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.over .live{pointer-events:auto}
+</style>
+<div class="orbit-wrap" id="orbit">
+  <div class="stage" id="stage" aria-hidden="false">
+    <canvas id="globe" aria-label="Planète 3D : les technologies gravitent en anneaux. Faites glisser pour tourner." role="img"></canvas>
+    <div class="fallback-planet" aria-hidden="true"></div>
+    <div class="douala" id="douala" aria-hidden="true">Douala · 4.05°N 9.70°E</div>
+    <div class="tip" id="tip" role="status" aria-live="polite"></div>
+    <div class="legend" id="legend" role="group" aria-label="Isoler un anneau">
+      <span class="hint" data-i18n="legend.hint">Isoler un anneau</span>
+    </div>
+  </div>
 
-.resize-img{
-  width: 15% !important;
-}
+  <div class="over">
+    <!-- ---------- ACCUEIL ---------- -->
+    <style>
+    .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+    .hero .wrap{padding:96px 0 120px}
+    .hero-text{max-width:760px}
+    .hero h1{font-family:var(--f-name);font-variation-settings:normal;font-size:clamp(54px,7.2vw,124px);font-weight:400;line-height:1.08;letter-spacing:0;margin:10px 0 22px}
+    .hero h1 .n1,.hero h1 em{display:block;white-space:nowrap}
+    .hero h1 em{font-style:normal;font-weight:400;color:var(--sun);padding-left:.35em}
+    .hero .role{font:600 clamp(17px,1.6vw,20px)/1.4 var(--f-body);margin:0 0 14px;color:var(--text)}
+    .hero .lead{font:400 clamp(20px,2vw,26px)/1.4 var(--f-display);font-variation-settings:'SOFT' 100;color:var(--muted);margin:0 0 30px;max-width:30ch}
+    .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+    .hero .quick{margin-top:26px;font-size:14px;color:var(--muted)}
+    .hero .quick a{color:var(--text);text-underline-offset:3px}
+    .toast{margin-top:12px;font-size:13px;color:var(--accent);min-height:1.2em}
+    @media (max-width:760px),(max-aspect-ratio:1/1){.hero{align-items:flex-end}.hero .wrap{padding:47vh 0 64px;padding:47svh 0 64px}.hero h1{font-size:clamp(40px,12.5vw,76px);margin:8px 0 14px}.hero .lead{font-size:19px;margin-bottom:22px}.hero .role{font-size:16px}}
+    </style>
+    <section class="hero" id="accueil" aria-labelledby="h-name">
+      <div class="wrap">
+        <div class="hero-text live">
+          <p class="kicker">Douala, Cameroun · 4.05°N</p>
+          <h1 id="h-name"><span class="n1">Jacques Stephan</span> <em>Mbida Ndanga</em></h1>
+          <p class="role" data-i18n="hero.role">Développeur FullStack Senior — Laravel · Symfony · Vue.js — plus de 5 ans d'expérience</p>
+          <p class="lead" data-i18n="hero.lead">Des solutions web robustes et évolutives, de l'analyse des besoins jusqu'au déploiement.</p>
+          <div class="ctas">
+            <a class="btn btn-amber" href="#projets" data-i18n="hero.cta1">Voir mes projets</a>
+            <!-- CV : déposez le PDF à côté de cette page et renseignez CONFIG.cvUrl (ex. 'CV_Mbida_Ndanga_Jacques_Stephan.pdf'). -->
+            <a class="btn btn-ghost" id="cvBtn" href="#" data-i18n="hero.cta2">Télécharger mon CV</a>
+          </div>
+          <p class="toast" id="cvToast" role="status"></p>
+          <p class="quick"><span data-i18n="hero.reach">Me joindre :</span> <a href="mailto:jacquesstephan10@gmail.com">jacquesstephan10@gmail.com</a> · <a href="https://wa.me/237698803159">WhatsApp +237 698 80 31 59</a></p>
+        </div>
+      </div>
+    </section>
 
-.button-40 {
-  background-color: #0F172A;
-  border: 1px solid transparent;
-  border-radius: 25px;
-  box-sizing: border-box;
-  color: #FFFFFF;
-  cursor: pointer;
-  flex: 0 0 auto;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.5rem;
-  padding: .75rem 1.2rem;
-  text-align: center;
-  text-decoration: none #6B7280 solid;
-  text-decoration-thickness: auto;
-  transition-duration: .2s;
-  transition-property: background-color,border-color,color,fill,stroke;
-  transition-timing-function: cubic-bezier(.4, 0, 0.2, 1);
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-  width: auto;
-}
+    <!-- ---------- À PROPOS ---------- -->
+    <style>
+    .about{min-height:100vh;display:flex;align-items:center;padding:80px 0}
+    .about-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,520px);gap:48px;align-items:stretch}
+    .portrait{position:relative;margin:0;display:flex;flex-direction:column}
+    .portrait img{flex:1 1 auto;min-height:0}
+    .portrait img{display:block;width:100%;height:auto;aspect-ratio:480/610;object-fit:cover;object-position:50% 30%;border-radius:110px 110px 18px 18px;box-shadow:0 0 0 6px rgba(242,102,139,.18),0 24px 50px -20px rgba(0,0,0,.6)}
+    .portrait svg{position:absolute;inset:-18px -26px auto -26px;width:calc(100% + 52px);pointer-events:none}
+    .portrait figcaption{font:12px var(--f-mono);color:var(--muted);margin-top:10px}
+    .about h2{font-size:clamp(32px,3.6vw,50px);margin:10px 0 20px}
+    .about p{margin:0 0 14px;color:var(--text)}
+    .about .soft{color:var(--muted)}
+    @media (min-width:761px) and (min-aspect-ratio:1/1){.portrait img{height:100%;aspect-ratio:auto}}
+    @media (max-width:760px),(max-aspect-ratio:1/1){.about-grid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:250px}}
+    </style>
+    <section class="about" id="apropos" aria-labelledby="h-about">
+      <div class="wrap">
+        <div class="about-grid live">
+          <figure class="portrait">
+            <img id="photo" alt="Portrait de Jacques Stephan MBIDA NDANGA" width="480" height="610" src="assets/img/portrait.jpg" loading="lazy" decoding="async">
+            <svg viewBox="0 0 280 120" aria-hidden="true"><path d="M8 96 C 40 10, 240 10, 272 96" fill="none" stroke="#FFCB52" stroke-width="1.2" stroke-dasharray="2 5"/><circle cx="232" cy="38" r="4.5" fill="#3CC2B2"/><circle cx="52" cy="50" r="3" fill="#F2668B"/></svg>
+            <figcaption>Douala, Cameroun</figcaption>
+          </figure>
+          <div>
+            <p class="kicker" data-i18n="about.kicker">À propos</p>
+            <h2 id="h-about" data-i18n="about.title">Du besoin métier à la mise en production.</h2>
+            <p data-i18n="about.p1">Depuis plus de 5 ans, je conçois, développe et maintiens des applications web. J'interviens sur tout le cycle : analyse des besoins, architecture, back-end, front-end, intégration d'API, tests et déploiement en CI/CD.</p>
+            <p data-i18n="about.p2">Mon terrain, c'est l'écosystème PHP moderne — Laravel et Symfony — et JavaScript avec Vue.js/Nuxt et React. J'aime les problèmes complexes, et je soigne ce qui fait durer une application : qualité du code, performance, sécurité.</p>
+            <p data-i18n="about.p3">Je travaille en Agile/Scrum et en TDD, je mène le développement et j'accompagne les équipes — j'ai par exemple formé le personnel médical à la plateforme Medicasure.</p>
+            <p class="soft" data-i18n="about.p4">Hors du code : veille technologique, open source, football et lecture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-.button-40:hover {
-  background-color: #374151;
-}
+    <!-- ---------- TECHNOLOGIES (liste lisible, synchronisée avec les anneaux) ---------- -->
+    <style>
+    .stack{min-height:100vh;padding:110px 0 120px}
+    .stack-in{max-width:560px}
+    .stack h2{font-size:clamp(32px,3.6vw,50px);margin:10px 0 12px}
+    .stack .intro{color:var(--muted);margin:0 0 26px}
+    .dom{border-top:1px solid var(--line);padding:14px 0}
+    .dom-h{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:none;border:0;color:var(--text);font:500 22px var(--f-display);font-variation-settings:'SOFT' 100;text-align:left;cursor:pointer;padding:0}
+.dom-h span:first-child{display:inline-flex;align-items:center;gap:12px}
+.dom-h span:first-child::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dc);box-shadow:0 0 0 4px color-mix(in srgb,var(--dc) 22%,transparent)}
+    .dom-h span:last-child{font:12px var(--f-mono);color:var(--muted)}
+    .dom-h[aria-pressed=true]{color:var(--dc)}
+    .dom-h[aria-pressed=true] span:last-child{color:var(--dc)}
+    .tl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+    .tl button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--text);font:15px var(--f-body);cursor:pointer;text-align:left}
+    .tl button:hover,.tl button:focus-visible{color:var(--dc)}
+    .tl button i{font-style:normal;font:11px var(--f-mono);color:var(--muted);margin-left:6px}
+    .stack .note{font-size:13px;color:var(--muted);margin-top:18px}
+    </style>
+    <section class="stack" id="stack" aria-labelledby="h-stack">
+      <div class="wrap">
+        <div class="stack-in live">
+          <p class="kicker" data-i18n="stack.kicker">Technologies</p>
+          <h2 id="h-stack" data-i18n="stack.title">Sept anneaux, une même orbite.</h2>
+          <p class="intro" data-i18n="stack.intro">Chaque domaine est un anneau autour de la planète. Cliquez sur un domaine pour l'isoler, sur une technologie pour voir où je l'ai utilisée.</p>
+          <div id="domList"></div>
+          <p class="note" data-i18n="stack.note">Les projets associés viennent des environnements techniques décrits dans mon CV.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 
-.button-40:focus {
-  box-shadow: none;
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-}
+<!-- ================= PROJETS ================= -->
+<style>
+.projects{position:relative;z-index:2;padding:130px 0 80px;margin-top:-40px;border-radius:40px 40px 0 0;box-shadow:0 -30px 60px -30px rgba(0,0,0,.5);}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:44px}
+.sec-h h2{font-size:clamp(36px,4.4vw,64px)}
+.sec-h p{max-width:40ch;color:var(--muted);margin:0}
+/* Dossier vedette */
+.violet .feat{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--night-2);box-shadow:0 30px 60px -34px rgba(80,50,90,.35)}
+/* Capture du projet vedette, présentée dans une fenêtre de navigateur */
+.browser{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,16,50,.55),0 0 0 1px rgba(0,0,0,.06)}
+.browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#F1EEF6;border-bottom:1px solid #E4DFEE}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#D9D3E6}
+.browser .bar b{margin-left:10px;font:500 11.5px var(--f-mono);color:#6B6075}
+.browser img{display:block;width:100%;height:auto}
+@media (max-width:980px){.browser{position:relative;left:auto;right:auto;top:auto;transform:none;margin:28px 6% 72px}}
+.feat .vis{position:relative;min-height:420px;background:linear-gradient(160deg,#FCE4EC 0%,#FFF6DA 55%,#E3F4EF 100%);border-right:1px solid var(--line)}
+.feat .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.vis-tag{position:absolute;left:18px;bottom:18px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E9DCC9;font:500 13px var(--f-mono);color:#2B2340}
+.feat .body{padding:clamp(24px,3.4vw,48px)}
+.feat h3{font-size:clamp(34px,3.6vw,52px);margin:8px 0 6px}
+.feat .tag{font:400 21px/1.4 var(--f-display);font-variation-settings:'SOFT' 100;color:var(--muted);margin:0 0 18px}
+.feat ol{list-style:none;margin:20px 0;padding:0;counter-reset:p}
+.feat ol li{position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);font-size:15px}
+.feat ol li::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:0;top:13px;font:12px var(--f-mono);color:var(--accent)}
+.feat ol li:first-child{font-size:16px}
+.feat ol li:first-child strong{color:var(--accent);font-weight:600}
+.stackline{display:flex;flex-wrap:wrap;gap:6px;font:12.5px var(--f-mono);color:var(--text);margin:0;padding:0;list-style:none}
+.stackline li{padding:3px 10px;border-radius:999px;background:var(--night-3)}
+.visit{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--accent);font-weight:600;text-decoration:none;min-height:44px}
+.visit:hover{text-decoration:underline;text-underline-offset:4px}
+/* Autres projets : bandes horizontales */
+.prow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,220px);gap:32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.prow:first-of-type{margin-top:40px;border-top:1px solid var(--line)}
+.prow .thumb{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--night-3);border:1px solid var(--line)}
+.prow .thumb svg,.prow .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prow .thumb img{object-position:left top}
+.prow h3{font-size:clamp(28px,2.6vw,38px);margin:4px 0 8px}
+.prow p{margin:0 0 10px;color:var(--text);font-size:15px}
+.prow .meta{font:12px var(--f-mono);color:var(--muted)}
+.prow .side{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media (max-width:980px){.feat{grid-template-columns:minmax(0,1fr)}.feat .vis{min-height:260px;border-right:0;border-bottom:1px solid var(--line)}
+  .prow{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="projects light violet" id="projets" aria-labelledby="h-proj">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><p class="kicker" data-i18n="proj.kicker">Projets phares</p><h2 id="h-proj" data-i18n="proj.title">Ce qui tourne en production.</h2></div>
+      <p data-i18n="proj.intro">Cinq plateformes au service de vrais usages : réservation, restauration, climat, santé, soin à domicile.</p>
+    </div>
+    <div id="projList"></div>
+  </div>
+</section>
 
-@media (min-width: 768px) {
-  .button-40 {
-    padding: .75rem 1.5rem;
-  }
-}
-
-.mobile-social-links{
-  display: none;
-}
-
-/* Afficher la div uniquement sur les écrans de moins de 768px de large */
-@media (max-width: 767px) {
-    .mobile-social-links {
-        display: block;
-    }
+<!-- ================= PARCOURS : trajectoire orbitale ================= -->
+<style>
+.exp{position:relative;z-index:2;padding:110px 0}
+.traj{position:relative;margin-top:20px}
+.traj svg.path{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.jobs{list-style:none;margin:0;padding:0;position:relative}
+.job{position:relative;padding:0 0 34px 0;width:calc(50% - 40px)}
+.job:nth-child(odd){margin-left:0}
+.job:nth-child(even){margin-left:calc(50% + 40px)}
+.job .node{position:absolute;top:22px;width:14px;height:14px;border-radius:50%;background:var(--night-2);border:2px solid var(--rasp)}
+.job:nth-child(odd) .node{right:-47px}
+.job:nth-child(even) .node{left:-47px}
+.job.open .node{background:var(--rasp)}
+.job-b{display:block;width:100%;text-align:left;background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:18px 22px;color:var(--text);cursor:pointer;transition:border-color .2s,box-shadow .2s;box-shadow:0 12px 30px -24px rgba(80,50,90,.45)}
+.job-b:hover{border-color:rgba(242,102,139,.7)}
+.job.open .job-b{border-color:var(--rasp);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.job-b .d{display:block;font:500 12.5px var(--f-mono);color:var(--accent)}
+.job-b .r{display:block;font:500 23px/1.2 var(--f-display);font-variation-settings:'SOFT' 100;margin:6px 0 4px}
+.job-b .o{display:block;font-size:14px;color:var(--muted)}
+.job-b .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--text)}
+.job-b .more svg{transition:transform .25s}
+.job.open .job-b .more svg{transform:rotate(45deg)}
+.job-p{border:1px solid var(--rasp);border-top:0;border-radius:0 0 18px 18px;background:#FFF5F8;padding:4px 22px 18px}
+.job-p ul{margin:10px 0;padding-left:18px}
+.job-p li{font-size:14.5px;margin:6px 0}
+.job-p .env{font:12px/1.6 var(--f-mono);color:var(--muted);margin:10px 0 0}
+.probe{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--rasp);box-shadow:0 0 0 5px rgba(242,102,139,.22),0 0 18px 4px rgba(242,102,139,.45);pointer-events:none;left:0;top:0}
+@media (max-width:820px){
+  .job,.job:nth-child(even){width:auto;margin-left:38px}
+  .job:nth-child(odd) .node,.job:nth-child(even) .node{left:-33px;right:auto}
 }
 </style>
+<section class="exp light white" id="parcours" aria-labelledby="h-exp">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><p class="kicker" data-i18n="exp.kicker">Expériences</p><h2 id="h-exp" data-i18n="exp.title">Sept postes, une trajectoire.</h2></div>
+      <p data-i18n="exp.intro">Du plus récent au plus ancien. Ouvrez une étape pour voir les missions et l'environnement technique.</p>
+    </div>
+    <div class="traj" id="traj">
+      <svg class="path" id="trajSvg" aria-hidden="true"><path id="trajPath" d="" fill="none" stroke="#DCC9B1" stroke-width="1.5" stroke-dasharray="3 6"/><path id="trajDone" d="" fill="none" stroke="#F2668B" stroke-width="2"/></svg>
+      <div class="probe" id="probe" aria-hidden="true"></div>
+      <ol class="jobs" id="jobs"></ol>
+    </div>
+  </div>
+</section>
 
+<!-- ================= FORMATION & LANGUES ================= -->
+<style>
+.edu{position:relative;z-index:2;padding:100px 0 110px}
+.edu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{background:var(--night-2);border:1px solid var(--line);border-top:4px solid var(--pc,var(--rasp));border-radius:20px;padding:22px 24px}
+.panel:nth-child(2){--pc:var(--teal)}
+.panel:nth-child(3){--pc:var(--sun)}
+.panel h3{font-size:26px;margin:0 0 14px}
+.panel .y{font:500 13px var(--f-mono);color:var(--accent)}
+.panel p{margin:4px 0 12px}
+.panel .s{color:var(--muted);font-size:14px}
+@media (max-width:820px){.edu-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
+</style>
+<section class="edu light violet" id="formation" aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu" class="sr" data-i18n="edu.sr">Formation et langues</h2>
+    <div class="edu-grid" id="eduGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<style>
+.contact{position:relative;z-index:2;padding:120px 0 80px;overflow:hidden;background:radial-gradient(50% 60% at 100% 0%,rgba(180,156,245,.14) 0%,rgba(180,156,245,0) 70%),var(--night)}
+.contact::before{content:"";position:absolute;right:-18vw;top:-10vw;width:56vw;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(242,102,139,.35);pointer-events:none}
+.c-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px}
+.contact h2{font-size:clamp(40px,5.6vw,84px);margin:10px 0 24px}
+.mail{display:inline-block;font:500 clamp(20px,2.4vw,32px)/1.2 var(--f-display);font-variation-settings:'SOFT' 100;color:var(--accent);text-underline-offset:6px;overflow-wrap:anywhere}
+.links{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:2px}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a:hover span:first-child{color:var(--accent)}
+.links span:last-child{color:var(--muted);font:13px var(--f-mono);overflow-wrap:anywhere;text-align:right}
+form{display:grid;gap:16px;align-content:start;background:var(--night-2);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -34px rgba(80,50,90,.35)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--muted)}
+input,textarea{width:100%;font:16px var(--f-body);color:var(--text);background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--rasp);outline-offset:1px;border-color:transparent}
+.f-status{font-size:14px;min-height:1.3em;margin:0;color:var(--accent)}
+footer{position:relative;z-index:2;background:var(--night);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--rasp),var(--sun),var(--teal),var(--sky),var(--rose)) 1;padding:26px 0 34px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:900px){.c-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact light white" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="c-grid">
+      <div>
+        <p class="kicker" data-i18n="contact.kicker">Contact</p>
+        <h2 id="h-contact" data-i18n="contact.title">Un projet, un poste, une mission ?</h2>
+        <a class="mail" href="mailto:jacquesstephan10@gmail.com">jacquesstephan10@gmail.com</a>
+        <ul class="links">
+          <li><a href="https://wa.me/237698803159"><span>WhatsApp</span><span>+237 698 80 31 59</span></a></li>
+          <li><a href="https://github.com/Stephen2304"><span>GitHub</span><span>github.com/Stephen2304</span></a></li>
+          <li><a href="https://www.linkedin.com/in/jacques-stephen-mbida-ndanga-a4a6161ba"><span>LinkedIn</span><span>jacques-stephen-mbida-ndanga</span></a></li>
+        </ul>
+      </div>
+      <!-- FORMULAIRE : brancher l'envoi dans la fonction sendMessage() du script (endpoint Laravel, Formspree, etc.). -->
+      <form id="cform" novalidate>
+        <label><span data-i18n="form.name">Nom</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="form.msg">Message</span><textarea name="message" required></textarea></label>
+        <button class="btn btn-amber" type="submit" data-i18n="form.send">Envoyer le message</button>
+        <p class="f-status" id="fstatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jacques Stephan MBIDA NDANGA · Douala, Cameroun</span>
+    <a href="#accueil" data-i18n="footer.top">Retour en orbite ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ======================================================================
+   CONFIGURATION — couleurs, vitesses, comportement (modifier ici)
+   ====================================================================== */
+const CONFIG = {
+  cvUrl: 'assets/cv/CV_Mbida_Ndanga_Jacques_Stephan.pdf', // PDF téléchargé par le bouton « Télécharger mon CV »
+  colors: {
+    night: '#17182F', ocean: '#1A3A63', land: '#2F5A55', landHigh: '#6F8A5A',
+    city: '#FFCB52', atmosphere: '#F59AB5', ring: '#5A5488', label: '#F7F0E6', amber: '#F2668B',
+    ink: '#2B2340', paperLine: '#E2D0BA', soft: '#6B6075', teal: '#2AA697'
+  },
+  /* Une couleur vive (adoucie) par anneau : orbite, pastille, survol, liste */
+  domainColors: { back: '#F2668B', front: '#3CC2B2', data: '#73B4F0', api: '#FFCB52', devops: '#A3CF72', infra: '#DE8CE8', ia: '#B49CF5' },
+  planetSpin: 0.035,          // rad/s, rotation propre de la planète
+  axialTilt: 0.32,            // inclinaison de l'axe (rad)
+  inertia: 0.94,              // 0..1 : persistance du lancer à la souris/au doigt
+  hoverSlow: 0.12,            // facteur de vitesse d'un anneau survolé
+  /* Anneaux : rayon, vitesse (rad/s), sens (1 / -1), inclinaisons X/Z (rad) */
+  rings: {
+    data:   { r: 1.45, speed: 0.24, dir:  1, tx: 0.42, tz:  0.18 },
+    ia:     { r: 1.67, speed: 0.30, dir: -1, tx: 0.55, tz: -0.50 },
+    api:    { r: 1.89, speed: 0.20, dir:  1, tx: 0.30, tz:  0.62 },
+    infra:  { r: 2.11, speed: 0.15, dir: -1, tx: 0.24, tz: -0.66 },
+    back:   { r: 2.34, speed: 0.17, dir: -1, tx: 0.50, tz: -0.28 },
+    devops: { r: 2.58, speed: 0.13, dir:  1, tx: 0.36, tz:  0.40 },
+    front:  { r: 2.82, speed: 0.11, dir: -1, tx: 0.60, tz: -0.12 }
+  },
+  mobileMaxPerRing: 2         // moins de satellites sur petit écran
+};
+const DOUALA = { lat: 4.05, lon: 9.70 };
+
+/* ---------------- Contenu (CV) ---------------- */
+/* =====================================================================
+   CONTENU — source unique : CV de Jacques Stephan MBIDA NDANGA.
+   Chaque texte existe en { fr, en }. Rien n'est inventé : les projets
+   associés à une technologie viennent des lignes « Env. Tech » du CV.
+   ===================================================================== */
+const CONTACT = {
+  email: 'jacquesstephan10@gmail.com',
+  phone: '+237 698 80 31 59',
+  whatsapp: 'https://wa.me/237698803159',
+  github: 'https://github.com/Stephen2304',
+  linkedin: 'https://www.linkedin.com/in/jacques-stephen-mbida-ndanga-a4a6161ba'
+};
+
+/* Domaines de technologies. `projects` = projets du CV où la techno apparaît. */
+const DOMAINS = [
+  { id: 'back', fr: 'Back-end', en: 'Back-end', techs: [
+    { n: 'PHP 7/8', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'Laravel', p: ['Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'Symfony', p: ['Resandpay'] },
+    { n: 'Node.js', p: [] },
+    { n: 'Express.js', p: [] } ] },
+  { id: 'front', fr: 'Front-end', en: 'Front-end', techs: [
+    { n: 'Vue.js', p: ['Resandpay', 'Residat', 'Medicasure', 'RestoManager'] },
+    { n: 'Nuxt', p: ['Resandpay'] },
+    { n: 'React', p: [] },
+    { n: 'Next', p: [] },
+    { n: 'JavaScript', p: ['Residat'] },
+    { n: 'SASS', p: [] },
+    { n: 'Bootstrap', p: [] } ] },
+  { id: 'data', fr: 'Données', en: 'Data', techs: [
+    { n: 'MySQL', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'PostgreSQL', p: [] },
+    { n: 'SQLite', p: [] },
+    { n: 'Redis', p: ['Resandpay', 'RestoManager'] } ] },
+  { id: 'api', fr: 'API', en: 'API', techs: [
+    { n: 'REST', p: ['Resandpay', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'GraphQL', p: [] },
+    { n: 'Swagger', p: [] },
+    { n: { fr: 'Paiement en ligne', en: 'Online payment' }, p: ['Resandpay', 'RestoManager'] } ] },
+  { id: 'devops', fr: 'DevOps et qualité', en: 'DevOps & quality', techs: [
+    { n: 'Docker', p: ['Resandpay', 'RestoManager'] },
+    { n: 'Docker Compose', p: ['RestoManager'] },
+    { n: 'GitLab CI/CD', p: ['Resandpay', 'Services4Aged'] },
+    { n: 'GitHub Actions', p: ['RestoManager'] },
+    { n: 'GHCR', p: ['RestoManager'] },
+    { n: 'Coolify', p: [] },
+    { n: 'Git', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure', 'RestoManager'] },
+    { n: 'PHPUnit', p: ['Resandpay', 'Residat', 'RestoManager'] } ] },
+  { id: 'infra', fr: 'Infra et cloud', en: 'Infra & cloud', techs: [
+    { n: 'Linux', p: ['Medicasure', 'Resandpay', 'RestoManager'] },
+    { n: 'Nginx', p: ['Resandpay', 'RestoManager'] },
+    { n: 'AWS', p: ['Resandpay'] },
+    { n: 'PM2', p: ['Resandpay'] },
+    { n: { fr: 'Bash et cron', en: 'Bash & cron' }, p: ['Resandpay'] },
+    { n: 'Grafana / Prometheus', p: [] } ] },
+  { id: 'ia', fr: 'IA', en: 'AI', techs: [
+    { n: 'Claude AI', p: [] },
+    { n: 'Cursor AI', p: [] } ] }
+];
+
+const PROJECTS = [
+  { id: 'resandpay', name: 'Resandpay', url: 'https://resandpay.com', host: 'resandpay.com', featured: true,
+    org: 'KM Solution', years: '2025 — 2026', shot: 'assets/img/projects/resandpay.jpg',
+    tagline: { fr: 'Réservation de services en ligne au Cameroun', en: 'Online service booking across Cameroon' },
+    desc: { fr: 'Plateforme qui met en relation commerçants, professionnels et clients à travers le Cameroun : consultations médicales, locations, prestations diverses.',
+            en: 'A platform connecting merchants, professionals and customers across Cameroon: medical consultations, rentals and other services.' },
+    points: [
+      { fr: 'Migration du back-end de Symfony 4 vers Symfony 7, pilotée et réalisée sans interruption de service : montée de version progressive et refactoring du code legacy.',
+        en: 'Led and delivered the back-end migration from Symfony 4 to Symfony 7 with no service interruption: step-by-step upgrades and legacy code refactoring.' },
+      { fr: 'Modules de réservation, de gestion des disponibilités et de suivi des opérations, côté Symfony et côté Vue.js / Nuxt.',
+        en: 'Booking, availability management and operations tracking modules, on both the Symfony and the Vue.js / Nuxt side.' },
+      { fr: 'Intégration des moyens de paiement en ligne, sécurisation des transactions et des données utilisateurs.',
+        en: 'Online payment integration, with secured transactions and user data.' },
+      { fr: 'API REST documentées, consommées par le site web et l’application mobile ; tests PHPUnit et revues de code.',
+        en: 'Documented REST APIs consumed by the website and the mobile app; PHPUnit tests and code reviews.' } ],
+    stack: ['Symfony 4 → 7', 'PHP 8', 'Vue.js 3', 'Nuxt', 'MySQL', 'API REST', 'PHPUnit', 'GitLab CI/CD', 'Docker'] },
+  { id: 'resto', name: 'RestoManager', url: 'https://resto.resandpay.com', host: 'resto.resandpay.com',
+    org: 'Resandpay', years: '2025 — 2026', shot: 'assets/img/projects/restomanager.jpg',
+    tagline: { fr: 'Gestion de restaurant pensée pour l’Afrique', en: 'Restaurant management built for Africa' },
+    desc: { fr: 'Plateforme tout-en-un : commandes, réservations, cuisine, paiements, stock et statistiques, avec menu et commande par QR Code à table. Temps réel via WebSockets, mode hors ligne (PWA), sauvegardes et déploiement conteneurisé.',
+            en: 'All-in-one platform: orders, bookings, kitchen, payments, stock and analytics, with a menu and ordering by QR code at the table. Real time over WebSockets, offline mode (PWA), backups and containerised deployment.' },
+    stack: ['Laravel 11', 'PHP 8.2', 'Vue.js 3', 'Inertia.js', 'Livewire', 'Laravel Reverb', 'Dexie / IndexedDB', 'MySQL 8', 'Redis', 'Docker', 'Nginx', 'GitHub Actions', 'GHCR', 'PHPUnit', 'Vitest', 'Playwright'] },
+  { id: 'residat', name: 'Residat', url: 'https://residat.com', host: 'residat.com',
+    org: 'MAP&RANK', years: '2023 — 2026',
+    tagline: { fr: 'Suivi communautaire des risques climatiques', en: 'Community tracking of climate risks' },
+    desc: { fr: 'Application de suivi des risques climatiques et environnementaux au service des communautés vulnérables : modèles de données, API de collecte et de restitution des données terrain.',
+            en: 'An app that tracks climate and environmental risks for vulnerable communities: data models, and APIs that collect and return field data.' },
+    stack: ['Laravel 8', 'PHP 8.1', 'MySQL 8', 'Vue.js 3', 'JavaScript ES6', 'PHPUnit'] },
+  { id: 's4a', name: 'Services4Aged', url: 'https://services4aged.com', host: 'services4aged.com',
+    org: 'Services for Aged', years: '2023 — 2025', shot: 'assets/img/projects/services4aged.jpg',
+    tagline: { fr: 'Services à domicile pour personnes âgées', en: 'Home care services for older people' },
+    desc: { fr: 'Application qui met en relation le corps médical et les patients âgés à domicile. Analyse des besoins, back-end Laravel, front-end Blade, API de la plateforme et chaîne CI/CD.',
+            en: 'An app connecting medical staff with older patients at home. Requirements analysis, Laravel back-end, Blade front-end, platform APIs and the CI/CD pipeline.' },
+    stack: ['Laravel', 'PHP', 'Blade', 'MySQL', 'API REST', 'GitLab CI/CD'] },
+  { id: 'medicasure', name: 'Medicasure', url: 'https://medicasure.com', host: 'medicasure.com',
+    org: 'Medicasure', years: '2021 — 2023', shot: 'assets/img/projects/medicasure.jpg',
+    tagline: { fr: 'Le corps médical et les patients, mis en relation', en: 'Connecting medical staff and patients' },
+    desc: { fr: 'Plateforme d’intermédiation pour faciliter la prise en charge. Back-end Laravel, front-end Vue.js, administration des serveurs Linux, et formation du personnel médical à la plateforme.',
+            en: 'An intermediation platform that makes care easier to organise. Laravel back-end, Vue.js front-end, Linux server administration, and training medical staff on the platform.' },
+    stack: ['Laravel 5/6', 'PHP 7', 'Vue.js 2/3', 'MySQL', 'API REST', 'Linux'] }
+];
+
+/* Les 7 postes, du plus récent au plus ancien, dates exactes du CV. */
+const JOBS = [
+  { role: { fr: 'Développeur FullStack Senior', en: 'Senior FullStack Developer' }, focus: 'Symfony / Vue.js / Nuxt',
+    org: 'KM Solution', place: { fr: 'Douala, Cameroun · Projet Resandpay', en: 'Douala, Cameroon · Resandpay project' },
+    dates: { fr: 'Août 2025 — Juil. 2026', en: 'Aug 2025 — Jul 2026' },
+    items: [
+      { fr: 'Développement et évolution de Resandpay, plateforme de réservation de services en ligne (consultations médicales, locations, prestations diverses) à travers le Cameroun.', en: 'Built and evolved Resandpay, an online service booking platform (medical consultations, rentals, other services) across Cameroon.' },
+      { fr: 'Pilotage et réalisation de la migration du back-end de Symfony 4 vers Symfony 7, sans interruption de service.', en: 'Led and delivered the back-end migration from Symfony 4 to Symfony 7, with no service interruption.' },
+      { fr: 'Modules de réservation, de gestion des disponibilités et de suivi des opérations (Symfony, Vue.js / Nuxt).', en: 'Booking, availability and operations tracking modules (Symfony, Vue.js / Nuxt).' },
+      { fr: 'Intégration des moyens de paiement en ligne, sécurisation des transactions et des données utilisateurs.', en: 'Integrated online payments; secured transactions and user data.' },
+      { fr: 'Conception et documentation des API REST consommées par le site web et l’application mobile.', en: 'Designed and documented the REST APIs used by the website and the mobile app.' },
+      { fr: 'Tests unitaires PHPUnit et revues de code ; travail en Agile/Scrum avec les équipes produit et mobile.', en: 'PHPUnit unit tests and code reviews; Agile/Scrum with the product and mobile teams.' } ],
+    env: 'Symfony 4 → 7, PHP 8, Vue.js 3, Nuxt, MySQL, API REST, PHPUnit, Git, GitLab CI/CD, Docker, Jira' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Vue.js',
+    org: 'MAP&RANK', place: { fr: 'Projet Residat', en: 'Residat project' },
+    dates: { fr: 'Nov. 2023 — Janv. 2026', en: 'Nov 2023 — Jan 2026' },
+    items: [
+      { fr: 'Développement de Residat, application communautaire de suivi des risques climatiques et environnementaux au service des communautés vulnérables.', en: 'Built Residat, a community app tracking climate and environmental risks for vulnerable communities.' },
+      { fr: 'Back-end Laravel 8, PHP 8.1, MySQL 8 ; front-end Vue.js 3, JavaScript ES6.', en: 'Back-end in Laravel 8, PHP 8.1, MySQL 8; front-end in Vue.js 3, JavaScript ES6.' },
+      { fr: 'Conception des modèles de données et intégration d’API de collecte et de restitution des données terrain.', en: 'Designed data models and integrated APIs that collect and return field data.' },
+      { fr: 'Tests unitaires PHPUnit sur les fonctionnalités critiques ; Agile Scrum en équipe pluridisciplinaire.', en: 'PHPUnit tests on critical features; Agile Scrum within a multidisciplinary team.' } ],
+    env: 'Laravel 8, PHP 8.1, MySQL 8, Vue.js 3, JavaScript ES6, PHPUnit, Git, Scrum' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Blade',
+    org: 'POUPOCK', place: { fr: 'Cameroun', en: 'Cameroon' },
+    dates: { fr: 'Nov. 2023 — Janv. 2026', en: 'Nov 2023 — Jan 2026' },
+    items: [
+      { fr: 'Conception et développement d’applications web sur mesure : API back-end Laravel et interfaces Blade.', en: 'Designed and built custom web applications: Laravel back-end APIs and Blade interfaces.' },
+      { fr: 'Intégration d’API tierces et développement de fonctionnalités métier de bout en bout.', en: 'Integrated third-party APIs and built business features end to end.' },
+      { fr: 'Tests unitaires et maintenance évolutive des applications en production.', en: 'Unit tests and ongoing maintenance of applications in production.' } ],
+    env: 'Laravel, PHP, Blade, MySQL, PHPUnit, Git' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Blade',
+    org: 'SERVICES FOR AGED', place: { fr: 'Projet Services4Aged', en: 'Services4Aged project' },
+    dates: { fr: 'Sept. 2023 — Nov. 2025', en: 'Sep 2023 — Nov 2025' },
+    items: [
+      { fr: 'Développement de Services4Aged, application de services à domicile pour personnes âgées, mettant en relation le corps médical et les patients.', en: 'Built Services4Aged, a home care app for older people connecting medical staff and patients.' },
+      { fr: 'Analyse des besoins, conception et développement back-end (Laravel) et front-end (Blade).', en: 'Requirements analysis, design, back-end (Laravel) and front-end (Blade) development.' },
+      { fr: 'Conception et intégration des API de la plateforme.', en: 'Designed and integrated the platform APIs.' },
+      { fr: 'Mise en place et maintenance de la chaîne de déploiement continu (CI/CD).', en: 'Set up and maintained the continuous deployment pipeline (CI/CD).' } ],
+    env: 'Laravel, PHP, Blade, MySQL, API REST, GitLab CI/CD, Git' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Blade',
+    org: 'ZONITE SARL', place: { fr: 'Cameroun', en: 'Cameroon' },
+    dates: { fr: 'Juil. 2023 — Juil. 2024', en: 'Jul 2023 — Jul 2024' },
+    items: [
+      { fr: 'Analyse, conception, développement et maintenance d’applications web personnalisées pour des clients de secteurs variés.', en: 'Analysis, design, development and maintenance of custom web apps for clients in various sectors.' },
+      { fr: 'Développement back-end Laravel et intégration front-end Blade.', en: 'Laravel back-end development and Blade front-end integration.' },
+      { fr: 'Maintenance corrective et évolutive garantissant la continuité de service en production.', en: 'Corrective and evolutive maintenance keeping production apps running.' } ],
+    env: 'Laravel, PHP, Blade, MySQL, Git' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Vue.js',
+    org: 'MEDICASURE', place: { fr: 'Projet Medicasure', en: 'Medicasure project' },
+    dates: { fr: 'Août 2021 — Juin 2023', en: 'Aug 2021 — Jun 2023' },
+    items: [
+      { fr: 'Développement de Medicasure, plateforme d’intermédiation entre le corps médical et les patients pour faciliter la prise en charge.', en: 'Built Medicasure, an intermediation platform between medical staff and patients to ease care.' },
+      { fr: 'Analyse, conception, intégration d’API ; back-end Laravel 5/6 et front-end Vue.js 2/3.', en: 'Analysis, design, API integration; Laravel 5/6 back-end and Vue.js 2/3 front-end.' },
+      { fr: 'Gestion des systèmes d’information et des bases de données de la plateforme.', en: 'Managed the platform’s information systems and databases.' },
+      { fr: 'Administration et déploiement des serveurs Linux.', en: 'Administered and deployed the Linux servers.' },
+      { fr: 'Formation du personnel médical à la plateforme et accompagnement des utilisateurs.', en: 'Trained medical staff on the platform and supported users.' } ],
+    env: 'Laravel 5/6, PHP 7, Vue.js 2/3, MySQL, API REST, Linux, Git' },
+  { role: { fr: 'Développeur FullStack', en: 'FullStack Developer' }, focus: 'Laravel / Blade',
+    org: 'ARS GROUP SARL', place: { fr: 'Cameroun', en: 'Cameroon' },
+    dates: { fr: 'Mars 2021 — Juil. 2021', en: 'Mar 2021 — Jul 2021' },
+    items: [
+      { fr: 'Analyse, conception, développement et maintenance d’applications web personnalisées.', en: 'Analysis, design, development and maintenance of custom web apps.' },
+      { fr: 'Développement back-end Laravel et intégration front-end Blade.', en: 'Laravel back-end development and Blade front-end integration.' } ],
+    env: 'Laravel, PHP, Blade, MySQL, Git' }
+];
+
+const EDUCATION = [
+  { year: '2020', title: { fr: 'Licence en Génie Logiciel', en: 'Bachelor’s degree in Software Engineering' },
+    school: 'ICT4D — Information and Communication Technology for Development' }
+];
+const LANGS = [
+  { name: { fr: 'Français', en: 'French' }, level: { fr: 'Courant — lu, parlé, écrit', en: 'Fluent — reading, speaking, writing' } },
+  { name: { fr: 'Anglais', en: 'English' }, level: { fr: 'Professionnel — lu, parlé, écrit', en: 'Professional — reading, speaking, writing' } }
+];
+const INTERESTS = { fr: 'Veille technologique · Open source · Football · Lecture', en: 'Tech watch · Open source · Football · Reading' };
+
+
+/* ---------------- Traductions de l'interface ---------------- */
+const UI = {
+  fr: {
+    'nav.about':'À propos','nav.stack':'Technologies','nav.projects':'Projets','nav.exp':'Parcours','nav.contact':'Contact',
+    'legend.hint':'Isoler un anneau',
+    'hero.role':"Développeur FullStack Senior — Laravel · Symfony · Vue.js — plus de 5 ans d'expérience",
+    'hero.lead':"Des solutions web robustes et évolutives, de l'analyse des besoins jusqu'au déploiement.",
+    'hero.cta1':'Voir mes projets','hero.cta2':'Télécharger mon CV','hero.reach':'Me joindre :',
+    'about.kicker':'À propos','about.title':'Du besoin métier à la mise en production.',
+    'about.p1':"Depuis plus de 5 ans, je conçois, développe et maintiens des applications web. J'interviens sur tout le cycle : analyse des besoins, architecture, back-end, front-end, intégration d'API, tests et déploiement en CI/CD.",
+    'about.p2':"Mon terrain, c'est l'écosystème PHP moderne — Laravel et Symfony — et JavaScript avec Vue.js/Nuxt et React. J'aime les problèmes complexes, et je soigne ce qui fait durer une application : qualité du code, performance, sécurité.",
+    'about.p3':"Je travaille en Agile/Scrum et en TDD, je mène le développement et j'accompagne les équipes — j'ai par exemple formé le personnel médical à la plateforme Medicasure.",
+    'about.p4':'Hors du code : veille technologique, open source, football et lecture.',
+    'stack.kicker':'Technologies','stack.title':'Sept anneaux, une même orbite.',
+    'stack.intro':"Chaque domaine est un anneau autour de la planète. Cliquez sur un domaine pour l'isoler, sur une technologie pour voir où je l'ai utilisée.",
+    'stack.note':'Les projets associés viennent des environnements techniques décrits dans mon CV.',
+    'proj.kicker':'Projets phares','proj.title':'Ce qui tourne en production.',
+    'proj.intro':'Cinq plateformes au service de vrais usages : réservation, restauration, climat, santé, soin à domicile.',
+    'proj.feat':'Projet vedette','proj.visit':'Visiter','proj.shot':'Capture du site',
+    'exp.kicker':'Expériences','exp.title':'Sept postes, une trajectoire.',
+    'exp.intro':"Du plus récent au plus ancien. Ouvrez une étape pour voir les missions et l'environnement technique.",
+    'exp.more':'Missions','exp.env':'Env. technique','edu.sr':'Formation et langues',
+    'edu.title':'Formation','lang.title':'Langues','int.title':"Centres d'intérêt",
+    'contact.kicker':'Contact','contact.title':'Un projet, un poste, une mission ?',
+    'form.name':'Nom','form.email':'Email','form.msg':'Message','form.send':'Envoyer le message',
+    'form.err':'Merci de remplir les trois champs avec un email valide.',
+    'form.ok':"Votre messagerie s'ouvre avec le message prêt. Si rien ne s'ouvre, écrivez directement à jacquesstephan10@gmail.com.",
+    'footer.top':'Retour en orbite ↑',
+    'tip.used':'Utilisé dans','tip.none':'Pratiquée sur d’autres projets que ceux présentés ici.',
+    'cv.todo':'Le fichier PDF du CV reste à brancher (CONFIG.cvUrl).',
+    'canvas':'Planète 3D : les technologies gravitent en anneaux. Faites glisser pour tourner.'
+  },
+  en: {
+    'nav.about':'About','nav.stack':'Stack','nav.projects':'Projects','nav.exp':'Experience','nav.contact':'Contact',
+    'legend.hint':'Isolate a ring',
+    'hero.role':'Senior FullStack Developer — Laravel · Symfony · Vue.js — 5+ years of experience',
+    'hero.lead':'Robust, scalable web solutions, from requirements analysis all the way to deployment.',
+    'hero.cta1':'See my projects','hero.cta2':'Download my CV','hero.reach':'Reach me:',
+    'about.kicker':'About','about.title':'From business need to production.',
+    'about.p1':'For more than 5 years I have designed, built and maintained web applications. I work across the whole cycle: requirements analysis, architecture, back-end, front-end, API integration, testing and CI/CD deployment.',
+    'about.p2':'My ground is the modern PHP ecosystem — Laravel and Symfony — and JavaScript with Vue.js/Nuxt and React. I enjoy complex problems, and I take care of what makes an application last: code quality, performance, security.',
+    'about.p3':'I work in Agile/Scrum and TDD, I lead development and support teams — for instance, I trained medical staff on the Medicasure platform.',
+    'about.p4':'Away from code: tech watch, open source, football and reading.',
+    'stack.kicker':'Stack','stack.title':'Seven rings, one orbit.',
+    'stack.intro':'Each domain is a ring around the planet. Click a domain to isolate it, or a technology to see where I used it.',
+    'stack.note':'Linked projects come from the technical environments listed in my CV.',
+    'proj.kicker':'Featured projects','proj.title':'What runs in production.',
+    'proj.intro':'Five platforms serving real needs: booking, restaurants, climate, health, home care.',
+    'proj.feat':'Featured project','proj.visit':'Visit','proj.shot':'Screenshot of the website',
+    'exp.kicker':'Experience','exp.title':'Seven roles, one trajectory.',
+    'exp.intro':'Most recent first. Open a stage to see the work and the technical environment.',
+    'exp.more':'Details','exp.env':'Tech stack','edu.sr':'Education and languages',
+    'edu.title':'Education','lang.title':'Languages','int.title':'Interests',
+    'contact.kicker':'Contact','contact.title':'A project, a role, a mission?',
+    'form.name':'Name','form.email':'Email','form.msg':'Message','form.send':'Send message',
+    'form.err':'Please fill in all three fields with a valid email.',
+    'form.ok':'Your mail app opens with the message ready. If nothing opens, write directly to jacquesstephan10@gmail.com.',
+    'footer.top':'Back to orbit ↑',
+    'tip.used':'Used in','tip.none':'Used on other projects than the ones shown here.',
+    'cv.todo':'The CV PDF file still needs to be connected (CONFIG.cvUrl).',
+    'canvas':'3D planet: technologies orbit in rings. Drag to rotate.'
+  }
+};
+let lang = 'fr';
+const tx = (o) => (o && typeof o === 'object') ? (o[lang] ?? o.fr) : o;
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => innerWidth <= 760;
+const $ = (s) => document.querySelector(s);
+
+/* ======================================================================
+   RENDU DU CONTENU (HTML généré depuis les données)
+   ====================================================================== */
+let isolated = null; // domaine isolé
+function renderLegend(){
+  const el = $('#legend');
+  el.querySelectorAll('.chip').forEach(c => c.remove());
+  DOMAINS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.dom = d.id; b.style.setProperty('--dc', CONFIG.domainColors[d.id]);
+    b.setAttribute('aria-pressed', isolated === d.id);
+    b.textContent = tx(d);
+    el.appendChild(b);
+  });
+}
+function renderDomains(){
+  $('#domList').innerHTML = DOMAINS.map(d => `
+    <div class="dom" style="--dc:${CONFIG.domainColors[d.id]}">
+      <button type="button" class="dom-h" data-dom="${d.id}" aria-pressed="${isolated === d.id}"><span>${esc(tx(d))}</span><span>${d.techs.length}</span></button>
+      <ul class="tl">${d.techs.map((t, i) => `<li><button type="button" data-dom="${d.id}" data-i="${i}">${esc(tx(t.n))}${t.p.length ? `<i>${t.p.length}</i>` : ''}</button></li>`).join('')}</ul>
+    </div>`).join('');
+}
+/* Visuels abstraits des projets (SVG générés, liés au sujet) */
+function visual(id){
+  const A = CONFIG.colors.amber, Ln = CONFIG.colors.paperLine, Ik = CONFIG.colors.ink, Tl = CONFIG.colors.teal;
+  if (id === 'resandpay') { // grille de créneaux de réservation + trajectoire de paiement
+    let cells = '';
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) {
+      const on = (r * 7 + c * 3) % 5 === 0, x = 40 + c * 58, y = 60 + r * 52;
+      cells += `<rect x="${x}" y="${y}" width="44" height="34" rx="8" fill="${on ? 'rgba(242,102,139,.22)' : 'rgba(255,255,255,.7)'}" stroke="${on ? A : Ln}" stroke-width="1.2"/>`;
+    }
+    return `<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${cells}
+      <path d="M62 77 C 160 40, 220 190, 330 181 S 500 300, 548 337" fill="none" stroke="${Tl}" stroke-width="2.5"/>
+      <circle cx="62" cy="77" r="6" fill="${A}"/><circle cx="548" cy="337" r="9" fill="none" stroke="${A}" stroke-width="2"/><circle cx="548" cy="337" r="3.5" fill="${A}"/></svg>`;
+  }
+  if (id === 'residat') { // courbes de niveau + points de risque
+    let p = '';
+    for (let i = 0; i < 9; i++) p += `<ellipse cx="${200 + i * 6}" cy="${130 - i * 2}" rx="${30 + i * 24}" ry="${18 + i * 13}" fill="none" stroke="${i === 4 ? A : Ln}" stroke-width="1.2" transform="rotate(-14 200 130)"/>`;
+    return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p}<circle cx="268" cy="96" r="6" fill="${A}"/><circle cx="120" cy="170" r="4" fill="${Tl}"/><circle cx="318" cy="190" r="4" fill="${Tl}"/></svg>`;
+  }
+  if (id === 's4a') { // tournée de visites à domicile
+    const pts = [[60,190],[120,120],[190,160],[250,80],[320,130],[350,200]];
+    return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${Ln}" stroke-width="1.8" stroke-dasharray="4 6"/>
+      ${pts.map(([x, y], i) => `<path d="M${x - 12} ${y + 8} V${y - 4} L${x} ${y - 14} L${x + 12} ${y - 4} V${y + 8} Z" fill="${i === 3 ? 'rgba(242,102,139,.22)' : '#fff'}" stroke="${i === 3 ? A : Ik}" stroke-width="1.4"/>`).join('')}</svg>`;
+  }
+  return '';
+}
+function renderProjects(){
+  const f = PROJECTS.find(p => p.featured), others = PROJECTS.filter(p => !p.featured);
+  const pts = f.points.map((p, i) => `<li>${i === 0 ? `<strong>${esc(tx(p))}</strong>` : esc(tx(p))}</li>`).join('');
+  $('#projList').innerHTML = `
+    <article class="feat" aria-labelledby="p-${f.id}">
+      <div class="vis">${f.shot ? `<figure class="browser"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(f.host)}</b></span><img src="${f.shot}" alt="${esc(UI[lang]['proj.shot'])} ${esc(f.name)}" loading="lazy"></figure>` : visual(f.id)}${f.id === 'resandpay' ? '<span class="vis-tag">Symfony 4 → 7</span>' : ''}</div>
+      <div class="body">
+        <p class="kicker">${esc(UI[lang]['proj.feat'])} · ${esc(f.org)} · ${f.years}</p>
+        <h3 id="p-${f.id}">${f.name}</h3>
+        <p class="tag">${esc(tx(f.tagline))}</p>
+        <p style="margin:0;color:var(--muted)">${esc(tx(f.desc))}</p>
+        <ol>${pts}</ol>
+        <ul class="stackline">${f.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        <a class="visit" href="${f.url}">${esc(UI[lang]['proj.visit'])} ${f.host} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+      </div>
+    </article>
+    ${others.map(p => `
+    <article class="prow" aria-labelledby="p-${p.id}">
+      <div class="thumb">${p.shot ? `<img src="${p.shot}" alt="${esc(UI[lang]['proj.shot'])} ${esc(p.name)}" loading="lazy">` : visual(p.id)}</div>
+      <div><p class="meta">${esc(p.org)} · ${p.years}</p><h3 id="p-${p.id}">${p.name}</h3><p>${esc(tx(p.tagline))}. ${esc(tx(p.desc))}</p></div>
+      <div class="side"><ul class="stackline">${p.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        <a class="visit" href="${p.url}">${esc(UI[lang]['proj.visit'])} ${p.host} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a></div>
+    </article>`).join('')}`;
+}
+const openJobs = new Set([0]);
+function renderJobs(){
+  $('#jobs').innerHTML = JOBS.map((j, i) => {
+    const open = openJobs.has(i);
+    return `<li class="job${open ? ' open' : ''}">
+      <span class="node" aria-hidden="true"></span>
+      <button type="button" class="job-b" aria-expanded="${open}" aria-controls="jp${i}" data-job="${i}">
+        <span class="d">${esc(tx(j.dates))}</span>
+        <span class="r">${esc(tx(j.role))} <span style="color:var(--muted);font-size:.75em">(${esc(j.focus)})</span></span>
+        <span class="o">${esc(j.org)} — ${esc(tx(j.place))}</span>
+        <span class="more">${esc(UI[lang]['exp.more'])} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </button>
+      <div class="job-p" id="jp${i}" ${open ? '' : 'hidden'}>
+        <ul>${j.items.map(it => `<li>${esc(tx(it))}</li>`).join('')}</ul>
+        <p class="env">${esc(UI[lang]['exp.env'])} : ${esc(j.env)}</p>
+      </div></li>`;
+  }).join('');
+  requestAnimationFrame(layoutTrajectory);
+}
+function renderEdu(){
+  $('#eduGrid').innerHTML = `
+    <div class="panel"><h3>${esc(UI[lang]['edu.title'])}</h3>${EDUCATION.map(e => `<p class="y">${e.year}</p><p>${esc(tx(e.title))}</p><p class="s">${esc(e.school)}</p>`).join('')}</div>
+    <div class="panel"><h3>${esc(UI[lang]['lang.title'])}</h3>${LANGS.map(l => `<p><strong style="font-weight:500">${esc(tx(l.name))}</strong><br><span class="s">${esc(tx(l.level))}</span></p>`).join('')}</div>
+    <div class="panel"><h3>${esc(UI[lang]['int.title'])}</h3><p>${esc(tx(INTERESTS))}</p></div>`;
+}
+function applyLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = UI[l][el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  $('#globe').setAttribute('aria-label', UI[l].canvas);
+  $('#photo').alt = l === 'fr' ? 'Portrait de Jacques Stephan MBIDA NDANGA' : 'Portrait of Jacques Stephan MBIDA NDANGA';
+  renderLegend(); renderDomains(); renderProjects(); renderJobs(); renderEdu();
+  if (window.__orbit) window.__orbit.relabel();
+  try { localStorage.setItem('jsmn-lang', l); } catch (e) {}
+}
+
+/* ---------------- Trajectoire orbitale des expériences ---------------- */
+function layoutTrajectory(){
+  const traj = $('#traj'), path = $('#trajPath'), done = $('#trajDone');
+  const box = traj.getBoundingClientRect();
+  const nodes = [...traj.querySelectorAll('.node')].map(n => { const r = n.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+  if (!nodes.length) return;
+  const narrow = innerWidth <= 820;
+  let d = `M ${nodes[0][0]} ${Math.max(0, nodes[0][1] - 40)} L ${nodes[0][0]} ${nodes[0][1]}`;
+  for (let i = 1; i < nodes.length; i++) {
+    const [x0, y0] = nodes[i - 1], [x1, y1] = nodes[i];
+    const bend = narrow ? 0 : (i % 2 ? 90 : -90); // la courbe s'écarte comme une orbite
+    const cx = (x0 + x1) / 2 + bend, my = (y0 + y1) / 2;
+    d += ` Q ${cx} ${my} ${x1} ${y1}`;
+  }
+  const last = nodes[nodes.length - 1];
+  d += ` L ${last[0]} ${last[1] + 30}`;
+  path.setAttribute('d', d); done.setAttribute('d', d);
+  updateProbe();
+}
+function updateProbe(){
+  const traj = $('#traj'), done = $('#trajDone'), probe = $('#probe');
+  if (!done.getAttribute('d')) return;
+  const len = done.getTotalLength();
+  const r = traj.getBoundingClientRect();
+  const t = reduced ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+  done.style.strokeDasharray = `${len}`; done.style.strokeDashoffset = `${len * (1 - t)}`;
+  const p = done.getPointAtLength(len * t);
+  probe.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  probe.style.opacity = reduced ? 0 : 1;
+}
+
+/* ---------------- Interactions de la page ---------------- */
+document.addEventListener('click', (e) => {
+  const lb = e.target.closest('[data-lang]'); if (lb) return applyLang(lb.dataset.lang);
+  const jb = e.target.closest('[data-job]');
+  if (jb) { const i = +jb.dataset.job; openJobs.has(i) ? openJobs.delete(i) : openJobs.add(i); renderJobs(); document.querySelector(`[data-job="${i}"]`).focus(); return; }
+  const tb = e.target.closest('.tl button');
+  if (tb) { window.__orbit && window.__orbit.focusTech(tb.dataset.dom, +tb.dataset.i, tb); return; }
+  const db = e.target.closest('[data-dom]');
+  if (db) { isolated = isolated === db.dataset.dom ? null : db.dataset.dom; renderLegend(); renderDomains();
+    const again = document.querySelector(`${db.classList.contains('chip') ? '.chip' : '.dom-h'}[data-dom="${db.dataset.dom}"]`); again && again.focus();
+    window.__orbit && window.__orbit.isolate(isolated); return; }
+});
+const menuBtn = $('.menu-btn'), nav = $('#nav');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+/* Bouton CV : renseigner CONFIG.cvUrl pour activer le téléchargement */
+$('#cvBtn').addEventListener('click', (e) => {
+  if (CONFIG.cvUrl) { e.currentTarget.href = CONFIG.cvUrl; e.currentTarget.setAttribute('download', ''); return; }
+  e.preventDefault(); $('#cvToast').textContent = UI[lang]['cv.todo'];
+});
+
+/* Formulaire : BRANCHER L'ENVOI ICI */
+function sendMessage(data){
+  // Remplacer ce bloc par un fetch('/api/contact', { method:'POST', body: JSON.stringify(data) })
+  // vers votre endpoint (Laravel, Symfony, Formspree…). En attendant : ouverture de la messagerie.
+  const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
+  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Portfolio — ' + data.name)}&body=${body}`;
+}
+$('#cform').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+  const ok = d.name.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) && d.message.trim();
+  $('#fstatus').textContent = ok ? UI[lang]['form.ok'] : UI[lang]['form.err'];
+  if (ok) sendMessage(d);
+});
+
+/* ======================================================================
+   SCÈNE 3D — planète de nuit + anneaux de satellites (Three.js r128)
+   ====================================================================== */
+function startOrbit(){
+  const stage = $('#stage'), canvas = $('#globe');
+  if (!window.THREE) throw new Error('three missing');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 9);
+
+  /* Étoiles discrètes */
+  { const g = new THREE.BufferGeometry(), n = 900, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const v = new THREE.Vector3().randomDirection ? new THREE.Vector3().randomDirection() : new THREE.Vector3(Math.random()-.5, Math.random()-.5, Math.random()-.5).normalize(); v.multiplyScalar(30 + Math.random() * 20); a.set([v.x, v.y, v.z], i * 3); }
+    g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xFFE9C9, size: 0.07, transparent: true, opacity: 0.6 }))); }
+
+  /* --- Textures procédurales (aucune image externe) --- */
+  function hash(x, y, z){ let h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); }
+  function vnoise(x, y, z){
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+    const s = t => t * t * (3 - 2 * t), u = s(xf), v = s(yf), w = s(zf);
+    const L = (a, b, t) => a + (b - a) * t;
+    const c = (dx, dy, dz) => hash(xi + dx, yi + dy, zi + dz);
+    return L(L(L(c(0,0,0), c(1,0,0), u), L(c(0,1,0), c(1,1,0), u), v), L(L(c(0,0,1), c(1,0,1), u), L(c(0,1,1), c(1,1,1), u), v), w);
+  }
+  const fbm = (x, y, z) => { let s = 0, a = .5, f = 1; for (let o = 0; o < 5; o++) { s += a * vnoise(x * f, y * f, z * f); f *= 2.03; a *= .5; } return s; };
+  const toXYZ = (lat, lon) => { const phi = (lon + 180) / 360 * Math.PI * 2, th = (90 - lat) / 180 * Math.PI;
+    return [-Math.cos(phi) * Math.sin(th), Math.cos(th), Math.sin(phi) * Math.sin(th)]; };
+  const dla = toXYZ(DOUALA.lat, DOUALA.lon);
+  const W = isMobile() ? 512 : 1024, H = W / 2;
+  const base = document.createElement('canvas'); base.width = W; base.height = H;
+  const lights = document.createElement('canvas'); lights.width = W; lights.height = H;
+  const bc = base.getContext('2d'), lc = lights.getContext('2d');
+  const img = bc.createImageData(W, H), landMask = new Uint8Array(W * H);
+  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const OC = hex(CONFIG.colors.ocean), LA = hex(CONFIG.colors.land), LH = hex(CONFIG.colors.landHigh);
+  for (let y = 0; y < H; y++) {
+    const lat = 90 - (y + .5) / H * 180;
+    for (let x = 0; x < W; x++) {
+      const lon = (x + .5) / W * 360 - 180, [px, py, pz] = toXYZ(lat, lon);
+      let n = fbm(px * 1.8 + 7, py * 1.8 + 3, pz * 1.8 + 11);
+      const dd = (px - dla[0]) ** 2 + (py - dla[1]) ** 2 + (pz - dla[2]) ** 2;
+      n += 0.16 * Math.exp(-dd * 9) - 0.05 * Math.exp(-((px - dla[0] + .06) ** 2 + (py - dla[1]) ** 2 + (pz - dla[2] - .03) ** 2) * 900);
+      n -= Math.max(0, Math.abs(lat) - 62) * 0.006; // pôles plus froids
+      const land = n > 0.53, i4 = (y * W + x) * 4;
+      let c;
+      if (land) { const k = Math.min(1, (n - .53) * 5); c = [LA[0] + (LH[0] - LA[0]) * k, LA[1] + (LH[1] - LA[1]) * k, LA[2] + (LH[2] - LA[2]) * k]; landMask[y * W + x] = 1 + Math.min(254, (n - .53) * 900); }
+      else { const k = Math.max(0, (n - .40) * 3); c = [OC[0] + 10 * k, OC[1] + 22 * k, OC[2] + 26 * k]; }
+      img.data[i4] = c[0]; img.data[i4 + 1] = c[1]; img.data[i4 + 2] = c[2]; img.data[i4 + 3] = 255;
+    }
+  }
+  bc.putImageData(img, 0, 0);
+  /* Lumières de villes : amas sur les terres, ambrés */
+  lc.fillStyle = '#000'; lc.fillRect(0, 0, W, H); lc.globalCompositeOperation = 'lighter';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < (isMobile() ? 2600 : 5200); k++) {
+    const x = Math.floor(rnd() * W), y = Math.floor(H * .12 + rnd() * H * .76), m = landMask[y * W + x];
+    if (!m) continue;
+    const lat = 90 - y / H * 180, lon = x / W * 360 - 180, [px, py, pz] = toXYZ(lat, lon);
+    const cluster = vnoise(px * 9 + 1, py * 9 + 2, pz * 9 + 3);
+    if (cluster < .52) continue;
+    const r = (rnd() < .08 ? 2.2 : 1.1) * (W / 1024);
+    lc.fillStyle = `rgba(255,203,82,${.3 + rnd() * .55})`;
+    lc.beginPath(); lc.arc(x, y, r, 0, 6.283); lc.fill();
+  }
+  const baseTex = new THREE.CanvasTexture(base), lightTex = new THREE.CanvasTexture(lights);
+  baseTex.anisotropy = lightTex.anisotropy = 4;
+
+  /* --- Planète (shader : lune faible + lumières de villes + liseré atmosphérique) --- */
+  const system = new THREE.Group(); scene.add(system);
+  const tilt = new THREE.Group(); tilt.rotation.z = CONFIG.axialTilt; system.add(tilt);
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { map: { value: baseTex }, lights: { value: lightTex }, sun: { value: new THREE.Vector3(-0.7, 0.35, 0.45).normalize() },
+      atm: { value: new THREE.Color(CONFIG.colors.atmosphere) } },
+    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      void main(){ vUv = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform sampler2D map; uniform sampler2D lights; uniform vec3 sun; uniform vec3 atm;
+      varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      void main(){ vec3 b = texture2D(map, vUv).rgb; float l = max(dot(vN, sun), 0.);
+        vec3 col = b * (0.7 + 1.0 * l);
+        col += texture2D(lights, vUv).rgb * (1.15 - 0.7 * l);
+        float fr = pow(1. - max(dot(vN, vV), 0.), 2.6);
+        col += atm * fr * (0.2 + 0.3 * l);
+        gl_FragColor = vec4(col, 1.); }`
+  }));
+  tilt.add(planet);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(1.2, 64, 48), new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(CONFIG.colors.atmosphere) } }, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float i = pow(clamp(-dot(vN, vV), 0., 1.), 1.6); gl_FragColor = vec4(c, i * .6); }`
+  }));
+  tilt.add(glow);
+
+  /* --- Douala : point lumineux + halo pulsant --- */
+  const dot = (size, alpha) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(255,240,200,${alpha})`); gr.addColorStop(.25, `rgba(255,203,82,${alpha * .85})`); gr.addColorStop(1, 'rgba(242,102,139,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(size); return s; };
+  const dPos = new THREE.Vector3(...dla).multiplyScalar(1.004);
+  const dCore = dot(0.11, 1), dHalo = dot(0.34, .7); dCore.position.copy(dPos); dHalo.position.copy(dPos); planet.add(dCore, dHalo);
+  // Douala face à la caméra au départ
+  planet.rotation.y = -Math.atan2(dla[0], dla[2]) - 0.35;
+
+  /* --- Anneaux et satellites --- */
+  const fontReady = (document.fonts && document.fonts.ready) || Promise.resolve();
+  const rings = [];
+  function labelTexture(text, active, dc){
+    const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 44;
+    g.font = `600 ${fs}px "Figtree", sans-serif`;
+    const w = Math.ceil(g.measureText(text).width) + 74; c.width = w; c.height = 76;
+    g.font = `600 ${fs}px "Figtree", sans-serif`;
+    g.fillStyle = active ? dc + '40' : 'rgba(27,26,52,.82)';
+    g.strokeStyle = active ? dc : dc + '70'; g.lineWidth = 2.5;
+    const r = 36; g.beginPath(); g.moveTo(r, 2); g.arcTo(w - 2, 2, w - 2, 74, r); g.arcTo(w - 2, 74, 2, 74, r); g.arcTo(2, 74, 2, 2, r); g.arcTo(2, 2, w - 2, 2, r); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = dc; g.beginPath(); g.arc(30, 38, 9, 0, 6.283); g.fill();
+    g.fillStyle = CONFIG.colors.label; g.textBaseline = 'middle'; g.fillText(text, 48, 40);
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.minFilter = THREE.LinearFilter; return { t, aspect: w / 76 };
+  }
+  function buildRings(){
+    rings.forEach(r => system.remove(r.group)); rings.length = 0;
+    const mobile = isMobile();
+    DOMAINS.forEach(d => {
+      const cfg = CONFIG.rings[d.id], group = new THREE.Group();
+      group.rotation.set(cfg.tx, 0, cfg.tz); system.add(group);
+      const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * cfg.r, 0, Math.sin(a) * cfg.r)); }
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: CONFIG.domainColors[d.id], transparent: true, opacity: .4 }));
+      group.add(line);
+      const techs = mobile ? d.techs.slice(0, CONFIG.mobileMaxPerRing) : d.techs;
+      const sats = techs.map((t, i) => {
+        const { t: tex, aspect } = labelTexture(tx(t.n), false, CONFIG.domainColors[d.id]);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+        const h = (mobile ? .26 : .2); sp.scale.set(h * aspect, h, 1);
+        sp.userData = { dom: d.id, i, base: h, aspect, angle: i / techs.length * Math.PI * 2 + d.id.length, hover: 0 };
+        group.add(sp); return sp;
+      });
+      rings.push({ id: d.id, group, line, sats, cfg, angle: 0, factor: 1, vis: 1 });
+    });
+  }
+  const tmp = new THREE.Vector3(), camDir = new THREE.Vector3(), scr = new THREE.Vector3();
+  /* Zone de la légende (boutons de filtre) : les satellites s'y effacent pour ne jamais passer dessous */
+  const legendEl = $('#legend'); let legendBox = null;
+  function measureLegend(){
+    const cr = canvas.getBoundingClientRect(), lr = legendEl.getBoundingClientRect();
+    legendBox = lr.width && getComputedStyle(legendEl).display !== 'none'
+      ? { l: lr.left - cr.left - 60, r: lr.right - cr.left + 60, t: lr.top - cr.top - 34, b: lr.bottom - cr.top + 20 } : null;
+  }
+
+  /* --- Interaction : glisser avec inertie, survol, toucher --- */
+  let rotY = 0, rotX = 0, velY = 0, velX = 0, drag = null, hovered = null, pinned = null, pointer = null;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tip = $('#tip');
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), type: e.pointerType }; canvas.classList.add('dragging'); });
+  addEventListener('pointermove', e => {
+    if (e.target === canvas || drag) pointer = { x: e.clientX, y: e.clientY }; else pointer = null;
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    velY = dx * 0.006; rotY += velY;
+    if (drag.type === 'mouse') { velX = dy * 0.004; rotX = Math.max(-.5, Math.min(.5, rotX + velX)); }
+    wake();
+  });
+  const endDrag = (e) => { if (!drag) return; const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+    if (moved < 6) { pick(e.clientX, e.clientY); pinned = hovered; showTip(); } drag = null; canvas.classList.remove('dragging'); };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('dragging'); });
+  canvas.addEventListener('pointerleave', () => { if (!pinned) { hovered = null; showTip(); } });
+  function pick(x, y){
+    const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const all = rings.filter(r => r.vis > .5).flatMap(r => r.sats);
+    const hit = ray.intersectObjects(all, false)[0];
+    const planetHit = ray.intersectObject(planet, false)[0];
+    hovered = hit && (!planetHit || hit.distance < planetHit.distance) ? hit.object : null;
+  }
+  function showTip(sp = pinned || hovered){
+    if (!sp) { tip.classList.remove('on'); return; }
+    const d = DOMAINS.find(x => x.id === sp.userData.dom), t = d.techs[sp.userData.i];
+    tip.style.setProperty('--dc', CONFIG.domainColors[d.id]);
+    tip.innerHTML = `<b>${esc(tx(t.n))}</b><small>${esc(tx(d))}</small><p>${t.p.length ? `${esc(UI[lang]['tip.used'])} : ${t.p.map(esc).join(' · ')}` : esc(UI[lang]['tip.none'])}</p>`;
+    tip.classList.add('on');
+  }
+  function placeTip(sp){
+    if (!sp || !tip.classList.contains('on')) return;
+    sp.getWorldPosition(tmp); tmp.project(camera);
+    const sw = canvas.clientWidth, sh = canvas.clientHeight;
+    let x = (tmp.x + 1) / 2 * sw + 18, y = (1 - tmp.y) / 2 * sh - 20;
+    x = Math.min(x, sw - tip.offsetWidth - 12); y = Math.max(70, Math.min(y, sh - tip.offsetHeight - 70));
+    tip.style.transform = `translate(${Math.max(12, x)}px, ${y}px)`;
+  }
+
+  /* --- Défilement : la caméra approche, puis la planète se décale --- */
+  const wrap = $('#orbit'); let prog = 0;
+  function scrollProgress(){ const r = wrap.getBoundingClientRect(); const span = r.height - innerHeight; prog = Math.min(1, Math.max(0, -r.top / Math.max(1, span))); }
+  const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const seg = (p, a, b) => ease(Math.min(1, Math.max(0, (p - a) / (b - a))));
+  function layoutForScroll(){
+    const aspect = canvas.clientWidth / canvas.clientHeight, m = isMobile() || aspect < 1;
+    const approach = seg(prog, 0, .45), shift = seg(prog, .45, .85);
+    if (m) {
+      const away = Math.max(approach, shift);
+      camera.position.z = 15.5 - 1.5 * approach;          // globe plus petit que sur bureau
+      system.position.set(0, 2.45 - .3 * approach, 0);
+      canvas.style.opacity = (0.85 - 0.65 * away).toFixed(3); // s'efface pendant la lecture
+      stage.style.setProperty('--veil', (.45 + .5 * away).toFixed(3));
+    } else {
+      canvas.style.opacity = '';
+      const heroX = aspect > 1.5 ? 1.95 : 1.3;
+      camera.position.z = 9.6 - 2.2 * approach + 1.2 * shift;
+      system.position.set(heroX + .75 * approach + (aspect > 1.5 ? .9 : 1.2) * shift, -.05, 0);
+      stage.style.setProperty('--veil', (.88 * Math.max(approach, shift)).toFixed(3));
+    }
+  }
+
+  /* --- Boucle d'animation (pause hors écran / onglet inactif) --- */
+  let running = false, visible = true, last = performance.now(), raf = 0, t0 = 0;
+  const D = $('#douala');
+  function frame(now){
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!reduced) { t0 += dt; planet.rotation.y += CONFIG.planetSpin * dt; }
+    if (!drag) { rotY += velY; rotX += velX; velY *= CONFIG.inertia; velX *= CONFIG.inertia; rotX *= .985; if (Math.abs(velY) < 1e-5) velY = 0; if (Math.abs(velX) < 1e-5) velX = 0; }
+    system.rotation.set(.18 + rotX, rotY, 0);
+    layoutForScroll();
+    if (pointer && !drag) pick(pointer.x, pointer.y);
+    const active = pinned || hovered;
+    if (active !== frame.lastA) { frame.lastA = active; showTip(active); }
+    camera.getWorldDirection(camDir);
+    rings.forEach(r => {
+      const isHov = active && active.userData.dom === r.id;
+      r.factor += ((isHov ? CONFIG.hoverSlow : 1) - r.factor) * .08;
+      if (!reduced) r.angle += r.cfg.speed * r.cfg.dir * r.factor * dt;
+      const targetVis = isolated && isolated !== r.id ? .05 : 1;
+      r.vis += (targetVis - r.vis) * (reduced ? 1 : .1);
+      r.line.material.opacity = .38 * r.vis + (isolated === r.id ? .5 : 0);
+      r.sats.forEach(sp => {
+        const u = sp.userData, a = u.angle + r.angle;
+        sp.position.set(Math.cos(a) * r.cfg.r, 0, Math.sin(a) * r.cfg.r);
+        sp.getWorldPosition(tmp);
+        // profondeur : 0 (derrière) → 1 (devant)
+        const depth = Math.min(1, Math.max(0, (tmp.z - system.position.z + r.cfg.r) / (2 * r.cfg.r)));
+        u.hover += ((sp === active ? 1 : 0) - u.hover) * .18;
+        const s = u.base * (.72 + .42 * depth) * (1 + .55 * u.hover);
+        sp.scale.set(s * u.aspect, s, 1);
+        let hide = 0;
+        if (legendBox) {
+          scr.copy(tmp).project(camera);
+          const sx = (scr.x + 1) / 2 * canvas.clientWidth, sy = (1 - scr.y) / 2 * canvas.clientHeight;
+          // distance (px) au rectangle de la légende ; 0 dedans → effacé, fondu sur 50 px autour
+          const dx = Math.max(legendBox.l - sx, 0, sx - legendBox.r), dy = Math.max(legendBox.t - sy, 0, sy - legendBox.b);
+          hide = 1 - Math.min(1, Math.hypot(dx, dy) / 50);
+        }
+        sp.material.opacity = (.28 + .72 * depth) * r.vis * (1 - hide);
+        sp.renderOrder = Math.round(depth * 100);
+      });
+    });
+    // Étiquette Douala
+    dCore.getWorldPosition(tmp); const facing = tmp.clone().sub(system.position).normalize().dot(tmp.clone().sub(camera.position).normalize().negate());
+    dHalo.scale.setScalar(.3 + Math.sin(now / 420) * (reduced ? 0 : .06));
+    tmp.project(camera);
+    D.style.opacity = facing > .25 && prog < .45 ? 1 : 0;
+    D.style.transform = `translate(${(tmp.x + 1) / 2 * canvas.clientWidth + 10}px, ${(1 - tmp.y) / 2 * canvas.clientHeight - 8}px)`;
+    renderer.render(scene, camera);
+    placeTip(active);
+    const moving = !reduced || drag || Math.abs(velY) > 0 || Math.abs(velX) > 0 || rings.some(r => Math.abs(r.vis - (isolated && isolated !== r.id ? .05 : 1)) > .01);
+    if (running && visible && moving) raf = requestAnimationFrame(frame);
+  }
+  function wake(){ if (running && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const m = isMobile(); if (m !== resize.m) { resize.m = m; buildRings(); }
+    scrollProgress(); measureLegend(); wake(); if (reduced) requestAnimationFrame(frame);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  const io = new IntersectionObserver(es => { running = es[0].isIntersecting; wake(); }, { threshold: 0 });
+  io.observe(wrap);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; wake(); });
+  addEventListener('scroll', () => { scrollProgress(); wake(); }, { passive: true });
+  fontReady.then(() => { buildRings(); resize.m = isMobile(); measureLegend(); wake(); });
+
+  return {
+    isolate(id){ wake(); },
+    relabel(){ buildRings(); wake(); },
+    focusTech(dom, i, btn){
+      const r = rings.find(x => x.id === dom), sp = r && r.sats.find(s => s.userData.i === i);
+      pinned = sp || null; hovered = null;
+      if (sp) { showTip(sp); wake(); }
+      else { // satellite masqué sur mobile : étiquette sous le bouton
+        const d = DOMAINS.find(x => x.id === dom), t = d.techs[i]; tip.style.setProperty('--dc', CONFIG.domainColors[dom]);
+        tip.innerHTML = `<b>${esc(tx(t.n))}</b><small>${esc(tx(d))}</small><p>${t.p.length ? `${esc(UI[lang]['tip.used'])} : ${t.p.map(esc).join(' · ')}` : esc(UI[lang]['tip.none'])}</p>`;
+        tip.classList.add('on'); tip.style.transform = `translate(16px, ${innerHeight - tip.offsetHeight - 24}px)`;
+      }
+    },
+    clear(){ pinned = null; showTip(null); }
+  };
+}
+
+/* ---------------- Démarrage ---------------- */
+let saved = 'fr'; try { saved = localStorage.getItem('jsmn-lang') || 'fr'; } catch (e) {}
+applyLang(saved === 'en' ? 'en' : 'fr');
+try { window.__orbit = startOrbit(); }
+catch (err) { $('#stage').classList.add('no3d'); console.warn('3D indisponible, repli statique.', err); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && window.__orbit) window.__orbit.clear(); });
+addEventListener('scroll', updateProbe, { passive: true });
+new ResizeObserver(() => layoutTrajectory()).observe($('#traj'));
+}
+</script>
+</body>
 </html>
