@@ -248,7 +248,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:500;font-variation-settings:'S
       <div class="wrap">
         <div class="stack-in live">
           <p class="kicker" data-i18n="stack.kicker">Technologies</p>
-          <h2 id="h-stack" data-i18n="stack.title">Six anneaux, une même orbite.</h2>
+          <h2 id="h-stack" data-i18n="stack.title">Sept anneaux, une même orbite.</h2>
           <p class="intro" data-i18n="stack.intro">Chaque domaine est un anneau autour de la planète. Cliquez sur un domaine pour l'isoler, sur une technologie pour voir où je l'ai utilisée.</p>
           <div id="domList"></div>
           <p class="note" data-i18n="stack.note">Les projets associés viennent des environnements techniques décrits dans mon CV.</p>
@@ -437,18 +437,19 @@ const CONFIG = {
     ink: '#2B2340', paperLine: '#E2D0BA', soft: '#6B6075', teal: '#2AA697'
   },
   /* Une couleur vive (adoucie) par anneau : orbite, pastille, survol, liste */
-  domainColors: { back: '#F2668B', front: '#3CC2B2', data: '#73B4F0', api: '#FFCB52', devops: '#A3CF72', ia: '#B49CF5' },
+  domainColors: { back: '#F2668B', front: '#3CC2B2', data: '#73B4F0', api: '#FFCB52', devops: '#A3CF72', infra: '#DE8CE8', ia: '#B49CF5' },
   planetSpin: 0.035,          // rad/s, rotation propre de la planète
   axialTilt: 0.32,            // inclinaison de l'axe (rad)
   inertia: 0.94,              // 0..1 : persistance du lancer à la souris/au doigt
   hoverSlow: 0.12,            // facteur de vitesse d'un anneau survolé
   /* Anneaux : rayon, vitesse (rad/s), sens (1 / -1), inclinaisons X/Z (rad) */
   rings: {
-    data:   { r: 1.50, speed: 0.24, dir:  1, tx: 0.42, tz:  0.18 },
-    ia:     { r: 1.76, speed: 0.30, dir: -1, tx: 0.55, tz: -0.50 },
-    api:    { r: 2.02, speed: 0.20, dir:  1, tx: 0.30, tz:  0.62 },
-    back:   { r: 2.28, speed: 0.17, dir: -1, tx: 0.50, tz: -0.28 },
-    devops: { r: 2.54, speed: 0.13, dir:  1, tx: 0.36, tz:  0.40 },
+    data:   { r: 1.45, speed: 0.24, dir:  1, tx: 0.42, tz:  0.18 },
+    ia:     { r: 1.67, speed: 0.30, dir: -1, tx: 0.55, tz: -0.50 },
+    api:    { r: 1.89, speed: 0.20, dir:  1, tx: 0.30, tz:  0.62 },
+    infra:  { r: 2.11, speed: 0.15, dir: -1, tx: 0.24, tz: -0.66 },
+    back:   { r: 2.34, speed: 0.17, dir: -1, tx: 0.50, tz: -0.28 },
+    devops: { r: 2.58, speed: 0.13, dir:  1, tx: 0.36, tz:  0.40 },
     front:  { r: 2.82, speed: 0.11, dir: -1, tx: 0.60, tz: -0.12 }
   },
   mobileMaxPerRing: 2         // moins de satellites sur petit écran
@@ -488,7 +489,8 @@ const DOMAINS = [
   { id: 'data', fr: 'Données', en: 'Data', techs: [
     { n: 'MySQL', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure'] },
     { n: 'PostgreSQL', p: [] },
-    { n: 'SQLite', p: [] } ] },
+    { n: 'SQLite', p: [] },
+    { n: 'Redis', p: ['Resandpay'] } ] },
   { id: 'api', fr: 'API', en: 'API', techs: [
     { n: 'REST', p: ['Resandpay', 'Services4Aged', 'Medicasure'] },
     { n: 'GraphQL', p: [] },
@@ -496,10 +498,20 @@ const DOMAINS = [
     { n: { fr: 'Paiement en ligne', en: 'Online payment' }, p: ['Resandpay'] } ] },
   { id: 'devops', fr: 'DevOps et qualité', en: 'DevOps & quality', techs: [
     { n: 'Docker', p: ['Resandpay'] },
+    { n: 'Docker Compose', p: [] },
     { n: 'GitLab CI/CD', p: ['Resandpay', 'Services4Aged'] },
-    { n: 'Linux', p: ['Medicasure'] },
+    { n: 'GitHub Actions', p: [] },
+    { n: 'GHCR', p: [] },
+    { n: 'Coolify', p: [] },
     { n: 'Git', p: ['Resandpay', 'Residat', 'Services4Aged', 'Medicasure'] },
     { n: 'PHPUnit', p: ['Resandpay', 'Residat'] } ] },
+  { id: 'infra', fr: 'Infra et cloud', en: 'Infra & cloud', techs: [
+    { n: 'Linux', p: ['Medicasure', 'Resandpay'] },
+    { n: 'Nginx', p: ['Resandpay'] },
+    { n: 'AWS', p: ['Resandpay'] },
+    { n: 'PM2', p: ['Resandpay'] },
+    { n: { fr: 'Bash et cron', en: 'Bash & cron' }, p: ['Resandpay'] },
+    { n: 'Grafana / Prometheus', p: [] } ] },
   { id: 'ia', fr: 'IA', en: 'AI', techs: [
     { n: 'Claude AI', p: [] },
     { n: 'Cursor AI', p: [] } ] }
@@ -631,7 +643,7 @@ const UI = {
     'about.p2':"Mon terrain, c'est l'écosystème PHP moderne — Laravel et Symfony — et JavaScript avec Vue.js/Nuxt et React. J'aime les problèmes complexes, et je soigne ce qui fait durer une application : qualité du code, performance, sécurité.",
     'about.p3':"Je travaille en Agile/Scrum et en TDD, je mène le développement et j'accompagne les équipes — j'ai par exemple formé le personnel médical à la plateforme Medicasure.",
     'about.p4':'Hors du code : veille technologique, open source, football et lecture.',
-    'stack.kicker':'Technologies','stack.title':'Six anneaux, une même orbite.',
+    'stack.kicker':'Technologies','stack.title':'Sept anneaux, une même orbite.',
     'stack.intro':"Chaque domaine est un anneau autour de la planète. Cliquez sur un domaine pour l'isoler, sur une technologie pour voir où je l'ai utilisée.",
     'stack.note':'Les projets associés viennent des environnements techniques décrits dans mon CV.',
     'proj.kicker':'Projets phares','proj.title':'Ce qui tourne en production.',
@@ -646,7 +658,7 @@ const UI = {
     'form.err':'Merci de remplir les trois champs avec un email valide.',
     'form.ok':"Votre messagerie s'ouvre avec le message prêt. Si rien ne s'ouvre, écrivez directement à jacquesstephan10@gmail.com.",
     'footer.top':'Retour en orbite ↑',
-    'tip.used':'Utilisé dans','tip.none':'Compétence listée au CV, sans projet détaillé.',
+    'tip.used':'Utilisé dans','tip.none':'Pratiquée sur d’autres projets que ceux présentés ici.',
     'cv.todo':'Le fichier PDF du CV reste à brancher (CONFIG.cvUrl).',
     'canvas':'Planète 3D : les technologies gravitent en anneaux. Faites glisser pour tourner.'
   },
@@ -661,7 +673,7 @@ const UI = {
     'about.p2':'My ground is the modern PHP ecosystem — Laravel and Symfony — and JavaScript with Vue.js/Nuxt and React. I enjoy complex problems, and I take care of what makes an application last: code quality, performance, security.',
     'about.p3':'I work in Agile/Scrum and TDD, I lead development and support teams — for instance, I trained medical staff on the Medicasure platform.',
     'about.p4':'Away from code: tech watch, open source, football and reading.',
-    'stack.kicker':'Stack','stack.title':'Six rings, one orbit.',
+    'stack.kicker':'Stack','stack.title':'Seven rings, one orbit.',
     'stack.intro':'Each domain is a ring around the planet. Click a domain to isolate it, or a technology to see where I used it.',
     'stack.note':'Linked projects come from the technical environments listed in my CV.',
     'proj.kicker':'Featured projects','proj.title':'What runs in production.',
@@ -676,7 +688,7 @@ const UI = {
     'form.err':'Please fill in all three fields with a valid email.',
     'form.ok':'Your mail app opens with the message ready. If nothing opens, write directly to jacquesstephan10@gmail.com.',
     'footer.top':'Back to orbit ↑',
-    'tip.used':'Used in','tip.none':'Listed in my CV, no detailed project.',
+    'tip.used':'Used in','tip.none':'Used on other projects than the ones shown here.',
     'cv.todo':'The CV PDF file still needs to be connected (CONFIG.cvUrl).',
     'canvas':'3D planet: technologies orbit in rings. Drag to rotate.'
   }
