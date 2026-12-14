@@ -267,6 +267,13 @@ h1,h2,h3{font-family:var(--f-display);font-weight:500;font-variation-settings:'S
 /* Dossier vedette */
 .violet .feat{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--night-2);box-shadow:0 30px 60px -34px rgba(80,50,90,.35)}
+/* Capture du projet vedette, présentée dans une fenêtre de navigateur */
+.browser{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,16,50,.55),0 0 0 1px rgba(0,0,0,.06)}
+.browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#F1EEF6;border-bottom:1px solid #E4DFEE}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#D9D3E6}
+.browser .bar b{margin-left:10px;font:500 11.5px var(--f-mono);color:#6B6075}
+.browser img{display:block;width:100%;height:auto}
+@media (max-width:980px){.browser{position:relative;left:auto;right:auto;top:auto;transform:none;margin:28px 6% 72px}}
 .feat .vis{position:relative;min-height:420px;background:linear-gradient(160deg,#FCE4EC 0%,#FFF6DA 55%,#E3F4EF 100%);border-right:1px solid var(--line)}
 .feat .vis svg{position:absolute;inset:0;width:100%;height:100%}
 .vis-tag{position:absolute;left:18px;bottom:18px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E9DCC9;font:500 13px var(--f-mono);color:#2B2340}
@@ -519,7 +526,7 @@ const DOMAINS = [
 
 const PROJECTS = [
   { id: 'resandpay', name: 'Resandpay', url: 'https://resandpay.com', host: 'resandpay.com', featured: true,
-    org: 'KM Solution', years: '2025 — 2026',
+    org: 'KM Solution', years: '2025 — 2026', shot: 'assets/img/projects/resandpay.jpg',
     tagline: { fr: 'Réservation de services en ligne au Cameroun', en: 'Online service booking across Cameroon' },
     desc: { fr: 'Plateforme qui met en relation commerçants, professionnels et clients à travers le Cameroun : consultations médicales, locations, prestations diverses.',
             en: 'A platform connecting merchants, professionals and customers across Cameroon: medical consultations, rentals and other services.' },
@@ -753,7 +760,7 @@ function renderProjects(){
   const pts = f.points.map((p, i) => `<li>${i === 0 ? `<strong>${esc(tx(p))}</strong>` : esc(tx(p))}</li>`).join('');
   $('#projList').innerHTML = `
     <article class="feat" aria-labelledby="p-${f.id}">
-      <div class="vis">${visual(f.id)}${f.id === 'resandpay' ? '<span class="vis-tag">Symfony 4 → 7</span>' : ''}</div>
+      <div class="vis">${f.shot ? `<figure class="browser"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(f.host)}</b></span><img src="${f.shot}" alt="${esc(UI[lang]['proj.shot'])} ${esc(f.name)}" loading="lazy"></figure>` : visual(f.id)}${f.id === 'resandpay' ? '<span class="vis-tag">Symfony 4 → 7</span>' : ''}</div>
       <div class="body">
         <p class="kicker">${esc(UI[lang]['proj.feat'])} · ${esc(f.org)} · ${f.years}</p>
         <h3 id="p-${f.id}">${f.name}</h3>
