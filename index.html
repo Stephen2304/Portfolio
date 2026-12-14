@@ -415,7 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><a href="https://www.linkedin.com/in/jacques-stephan-mbida-ndanga-a4a6161ba"><span>LinkedIn</span><span>jacques-stephan-mbida-ndanga</span></a></li>
         </ul>
       </div>
-      <!-- FORMULAIRE : envoyé par FormSubmit (CONFIG.formEndpoint) — voir sendMessage() dans le script. -->
+      <!-- FORMULAIRE : envoyé par Web3Forms (CONFIG.formEndpoint + CONFIG.web3formsKey) — voir sendMessage() dans le script. -->
       <form id="cform" novalidate>
         <!-- Piège à robots : invisible pour les humains, rempli par les robots → message ignoré -->
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -442,8 +442,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    CONFIGURATION — couleurs, vitesses, comportement (modifier ici)
    ====================================================================== */
 const CONFIG = {
-  /* Envoi du formulaire de contact (FormSubmit, sans compte). Le 1er envoi déclenche un email d'activation à confirmer. */
-  formEndpoint: 'https://formsubmit.co/ajax/jacquesstephan10@gmail.com',
+  /* Formulaire de contact : Web3Forms (https://web3forms.com). La clé d'accès est publique par conception. */
+  formEndpoint: 'https://api.web3forms.com/submit',
+  web3formsKey: '9bf04002-cd79-40f0-89bd-0779140e3cea', // clé d'accès Web3Forms (publique par conception)
   cvUrl: 'assets/cv/CV_Mbida_Ndanga_Jacques_Stephan.pdf', // PDF téléchargé par le bouton « Télécharger mon CV »
   colors: {
     night: '#17182F', ocean: '#1A3A63', land: '#2F5A55', landHigh: '#6F8A5A',
@@ -885,20 +886,24 @@ $('#cvBtn').addEventListener('click', (e) => {
 });
 
 /* Formulaire : BRANCHER L'ENVOI ICI */
-/* Envoi via FormSubmit (AJAX, JSON). Renvoie true si le message est parti. */
+/* Envoi via Web3Forms (JSON). Lève une erreur si le message n'est pas parti. */
 async function sendMessage(data){
-  const res = await fetch(CONFIG.formEndpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      name: data.name, email: data.email, message: data.message,
-      _subject: `Portfolio — nouveau message de ${data.name}`,
-      _replyto: data.email, _template: 'table', _honey: data._honey || ''
-    })
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${res.status}`);
-  return true;
+  if (!CONFIG.web3formsKey) throw new Error('Clé Web3Forms manquante (CONFIG.web3formsKey)');
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000); // pas d'attente infinie
+  try {
+    // FormData = requête « simple » : pas de pré-vérification CORS (comme dans la doc Web3Forms)
+    const body = new FormData();
+    Object.entries({
+      access_key: CONFIG.web3formsKey,
+      subject: `Portfolio — nouveau message de ${data.name}`,
+      from_name: 'Portfolio Jacques Stephan MBIDA NDANGA',
+      name: data.name, email: data.email, replyto: data.email, message: data.message
+    }).forEach(([k, v]) => body.append(k, v));
+    const res = await fetch(CONFIG.formEndpoint, { method: 'POST', signal: ctrl.signal, body });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.success !== true) throw new Error(json.message || `HTTP ${res.status}`);
+    return true;
+  } finally { clearTimeout(timer); }
 }
 $('#cform').addEventListener('submit', async (e) => {
   e.preventDefault();
